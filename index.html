@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>My concerns about the AI race</title>
+<meta name="description" content="How AI outruns us, why nobody can stop it, and why alignment worries me.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://mikeglennbrooke.github.io/Ai-race/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="My concerns about the AI race">
+<meta property="og:description" content="How AI outruns us, why nobody can stop it, and why alignment worries me.">
+<meta property="og:url" content="https://mikeglennbrooke.github.io/Ai-race/">
+<meta property="og:image" content="https://mikeglennbrooke.github.io/Ai-race/share-card.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="My concerns about the AI race">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="referrer" content="no-referrer">
+<style>
+:root {
+  --paper: #f7f2e8;
+  --ink: #211d18;
+  --soft: #6a6055;
+  --line: #dcd2c0;
+  --accent: #8f3410;
+  --wash: #efe7d8;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #171512;
+    --ink: #e9e3d7;
+    --soft: #a59b8c;
+    --line: #3a342c;
+    --accent: #eba673;
+    --wash: #211e19;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #171512;
+  --ink: #e9e3d7;
+  --soft: #a59b8c;
+  --line: #3a342c;
+  --accent: #eba673;
+  --wash: #211e19;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: Charter, 'Bitstream Charter', 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+  font-size: 18px;
+  line-height: 1.65;
+  overflow-wrap: break-word;
+}
+@media (min-width: 700px) { body { font-size: 19.5px; } }
+main { max-width: 34em; margin: 0 auto; padding: 3.2em 20px 5em; }
+header { border-bottom: 1px solid var(--line); padding-bottom: 1.6em; margin-bottom: 2.2em; }
+h1 { font-size: 2.15em; line-height: 1.12; letter-spacing: -0.012em; margin: 0 0 0.55em; font-weight: 700; text-wrap: balance; }
+.byline { margin: 0; color: var(--soft); font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-size: 0.7em; letter-spacing: 0.01em; }
+h2 { font-size: 1.5em; line-height: 1.2; margin: 2.6em 0 0.7em; padding-top: 1.1em; border-top: 1px solid var(--line); text-wrap: balance; }
+h3 { font-size: 1.16em; line-height: 1.3; margin: 2em 0 0.5em; }
+h4 { font-size: 1em; font-style: italic; font-weight: 600; margin: 1.7em 0 0.4em; }
+p { margin: 0 0 1em; }
+a { color: var(--accent); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.16em; }
+a:hover { text-decoration-thickness: 2px; }
+a:focus-visible, summary:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+blockquote { margin: 1.6em 0; padding: 0.1em 0 0.1em 1.1em; border-left: 3px solid var(--accent); }
+blockquote .q { font-style: italic; font-size: 1.06em; margin-bottom: 0.4em; }
+blockquote .credit { color: var(--soft); font-size: 0.86em; margin: 0; }
+
+.shows { margin: 1.4em 0 0; border-bottom: 1px solid var(--line); }
+.tools { margin: 0 0 0.5em; text-align: right; }
+button { font: inherit; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-size: 0.74em; letter-spacing: 0.04em; color: var(--soft); background: none; border: 1px solid var(--line); border-radius: 999px; padding: 0.45em 1em; cursor: pointer; }
+button:hover { color: var(--ink); border-color: var(--soft); }
+details { border-top: 1px solid var(--line); }
+summary { list-style: none; cursor: pointer; display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 0.6em; padding: 0.72em 0.2em 0.72em 1.7em; position: relative; }
+summary::-webkit-details-marker { display: none; }
+summary::before { content: '+'; position: absolute; left: 0.25em; top: 0.62em; width: 1em; text-align: center; color: var(--accent); font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-weight: 600; }
+details[open] > summary::before { content: '\2212'; }
+summary:hover { background: var(--wash); }
+summary .name { font-weight: 700; }
+summary .count { color: var(--soft); font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-size: 0.76em; }
+details[open] > summary { border-bottom: 1px dotted var(--line); }
+details ul { list-style: none; margin: 0; padding: 0.5em 0 1em 1.7em; font-size: 0.9em; line-height: 1.42; }
+details li { margin: 0; padding: 0.38em 0; }
+details li a { text-decoration-color: color-mix(in srgb, var(--accent) 45%, transparent); }
+details li a:hover { text-decoration-color: currentColor; }
+
+.sources p { font-size: 0.92em; line-height: 1.5; padding-left: 1.4em; text-indent: -1.4em; margin-bottom: 0.75em; }
+.sources h3 { margin-top: 1.7em; }
+
+@media print {
+  body { font-size: 11pt; background: #fff; color: #000; }
+  main { max-width: none; padding: 0; }
+  .tools { display: none; }
+  h2, h3, h4 { break-after: avoid; }
+  blockquote { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>My concerns about the AI race</h1>
+<p class="byline">December 26, 2026 · Michael Brooke</p>
+</header>
+<section class="intro">
+<p>Imagine that tonight astronomers look out into the night sky and see a spaceship. A real-life spaceship, full of billions of aliens. We can see them in our telescopes. This is clearly a super-advanced species that we don't understand. Best we can tell, it's maybe a year or two away and heading straight for Earth. If this were happening, people would freak the fuck out!</p>
+<p>This is hardly a metaphor. An alien, superintelligent, non-biological species is coming to Earth very soon. And almost nobody is freaking out.</p>
+</section>
+<section class="part">
+<h2>My three points</h2>
+<p>I had no intention of writing an essay, if that's even what to call this. I have a habit of storing to-do lists, thoughts and notes on topics in draft emails or a pinned text to myself for reminders. Some time ago, I started to note down thoughts and feelings I had about AI along the way, and over time, that draft email turned into quite the mess of my ideas. That led me to the decision to sit down and try to organize all of my thoughts into something that actually made sense. In the end, I decided to condense it down to three points.</p>
+<p><strong>How AI outruns us:</strong> how digital intelligence can progress far faster and compound to be far superior to biological intelligence.</p>
+<p><strong>Why nobody can stop it:</strong> how humans will continue to grow it, even if we want to stop it.</p>
+<p><strong>Why alignment worries me:</strong> Is it possible to control something smarter than us? What could go wrong, by accident or on purpose?</p>
+</section>
+<section class="part">
+<h2>How I got here</h2>
+<p>In 1991 I went to the theater to watch the sci-fi movie Terminator 2. In 2005 I read a book called The Singularity Is Near by Ray Kurzweil. In 2014 Elon Musk was warning about AI's existential threat to humanity. Then in 2015, I read a Wait But Why post called <a href="https://waitbutwhy.com/2015/01/artificial-intelligence-revolution-1.html">The AI Revolution: The Road to Superintelligence</a>, then another about <a href="https://waitbutwhy.com/2017/04/neuralink.html">Neuralink and the brain's magical future</a>. It was around that time I really started thinking about what digital intelligence might actually look like. Even then, I still remember thinking: there's no way this is how AI will go down, and if it does, it's more likely 50 to 100 years away. I put it in the same bucket as cheap and abundant nuclear fusion.</p>
+<p>Those Tim Urban Wait But Why posts really shaped my mindset on the risks of AI, probably more than anything else early on. His blogs are written in a way that works well with my thinking. The awesome stick-figure illustrations help too.</p>
+<p>Growing up as a mechanic and then spending the last 25 years in aviation has rewired my brain to think in a very systematic order. I look at things mechanically, and through the lens of analyzing and mitigating risk. This is probably why I've gravitated towards the systematic approaches of science and found such an interest in AI.</p>
+<p>I'm not an expert, and I don't work in AI. But since the advent of podcasting, audiobooks and digital media, I've spent thousands of hours listening to the people who do. It's all out there for anyone willing to listen. Between my trusty Shokz earbuds and a digital device in my pocket connected to the totality of human knowledge, I've increased my own bandwidth, no Neuralink required. In fact, as I write this, I'm simultaneously running my AI agents to fact-check me and talking to Claude while listening to an interview with Ilya Sutskever. Just waiting for my turn to get a Neuralink installed and fully plugged into <a href="https://youtu.be/Z47MEtn4O8E?t=46">the Matrix</a>.</p>
+<p>Here we are in 2026, and my feelings are very different from when I watched Terminator 2. IBM beat the world chess champion 30 years ago. It was in 2016, when DeepMind's AlphaGo made "Move 37" and beat the world's best Go player, that people really started to notice. The progression of machine learning in the past decade has been vertical. Large language models (LLMs) came on the scene just a few years ago, and they were pretty dumb. Now, models like Anthropic's Claude Fable are jaw-droppingly incredible, and the internal models coming are exponentially better. We are truly on the edge of a new era of change. In the future, this moment we are living in will be seen as an inflection point in history. Whether we create a utopia of abundance or open Pandora's box will quite possibly be determined in the next few years.</p>
+</section>
+<section class="part">
+<h2>A couple of terms to know</h2>
+<p>Machine learning intelligence is usually broken down into three levels. Artificial narrow intelligence (ANI) does one job well, like playing chess or filtering spam. Artificial general intelligence (AGI) can do nearly any intellectual task a human can. Artificial superintelligence (ASI) is intelligence far beyond the best humans at everything, all at once. The idea of ASI may go back to the mid-1960s, when I.J. Good wrote about an ultra-intelligent machine setting off an intelligence explosion.</p>
+<p>One more term: recursive self-improvement (RSI). This is AI being used to build better AI. Each new version is better at building the next one, so the cycle keeps speeding up.</p>
+<p>Right now, the world's leading frontier AI model is Anthropic's "Claude," named after Claude Shannon, a world-famous American mathematician and electrical engineer known as the father of information theory.</p>
+<blockquote>
+<p class="q">"I can visualize sometime in the future when we will be to robots as dogs are to humans... I am rooting for machines. I have always been on the machines' side."</p>
+<p class="credit">— Claude Shannon, 1987</p>
+</blockquote>
+</section>
+<section class="part">
+<h2>Point 1: How AI outruns us</h2>
+<p>Picture Einstein thinking about a problem for a week. Now picture an ASI a few years from now thinking about a problem for that same week. What is the difference between what those two come up with? Let's compare what biological brains do with what AI is doing now and what ASI may be capable of.</p>
+<p>There are six things I want to highlight when comparing a biological human to AI: speed, power, scale, intelligence level, depth of knowledge, and what I'd call global distillation speed.</p>
+<h3>Speed</h3>
+<p><strong>Firing speed.</strong> A neuron in the human brain tops out at around 200 firings a second. A computer chip cycles billions of times a second. That is about 10 million times faster.</p>
+<p><strong>Signal speed.</strong> The fastest nerve cells in the brain send signals at only about 100 meters per second. Signals in a computer can travel at up to the speed of light: 300 million meters per second.</p>
+<p><strong>Speed of thought.</strong> The most capable humans think at about 10 bits per second. All of the information you consciously take in over a lifetime would fit on a 4 GB thumb drive. A YouTube video streams at about 8 million bits per second. A home fiber internet line carries 1 billion.</p>
+<h3>Power</h3>
+<p>The human brain's power consumption is minimal. It runs on about 20 watts, less than a dim light bulb. The efficiency of the brain as a generally intelligent machine with limited resources is pretty astounding.</p>
+<p>AI power consumption is massive. The largest AI data center running today, xAI's Colossus 2 in Memphis, has about 1.25 gigawatts of computing power capacity. That is the power of more than 60 million human brains, in one facility. Anthropic alone plans to use somewhere between 7 and 10 gigawatts in 2027. Ten gigawatts is about the peak electrical load of New York City. By 2035, global data center electricity demand is forecast to reach roughly 1,200 terawatt-hours a year. That is more electricity than all of Japan uses today.</p>
+<p>Currently the brain is far more efficient than AI. Meanwhile, AI is still <a href="https://waitbutwhy.com/wp-content/uploads/2015/01/Intelligence2.png">climbing the knowledge ladder at an exponential rate</a>, through brute force that is wildly inefficient. As AI improves, so does its power efficiency. This is one of the many feedback loops we will see play out, where an increase in knowledge creates an increase in efficiency, which in turn creates more accessible compute, which results in more knowledge, and so on and so on.</p>
+<p>There is no reason AI can't surpass what biology has done. Our biological meat processor, amazing as it is, is still very far from the limits of what physics allows. AI is gaining computational resources at a staggering rate. Just think what those resources can do as they become more efficient than human brains.</p>
+<h3>Scale</h3>
+<p>The human brain weighs about three pounds and fits inside your skull. It holds about 86 billion neurons, and its size is limited by the birth canal.</p>
+<p>Modern AI data centers don't have these constraints. OpenAI's Stargate site in Abilene, Texas, covers about the area of Central Park. The largest campuses now being built will soon cover about a fifth the size of Manhattan. In the United States alone, more than 1,500 new data centers are either planned or under construction as I write this. Soon we will have data centers in space.</p>
+<h3>Intelligence level</h3>
+<p>Shane Legg, who went on to co-found DeepMind, and Marcus Hutter, his professor at the time, collaborated on two papers in which they gathered about 70 definitions of intelligence from psychologists, AI researchers, dictionaries and encyclopedias to create a single definition. Three things stood out across them: an agent interacting with its environment, its success in reaching goals, and its ability to adapt across environments.</p>
+<blockquote>
+<p class="q">"Intelligence measures an agent's ability to achieve goals in a wide range of environments."</p>
+<p class="credit">— Shane Legg and Marcus Hutter, 2007</p>
+</blockquote>
+<p>Elephants have three times as many neurons as humans. Human and chimpanzee DNA is about 99% identical, yet these animals are in cages in zoos, while humans can fly to space. Clearly, with biological brains, the architecture matters.</p>
+<p>In physics, an emergent property is a macroscopic behavior that arises from the collective interactions of many microscopic components, yet does not exist at the level of a single component. A single water molecule has no "wetness." It knows nothing of ice or steam. The sudden jump from one state to another, like water freezing into ice, is known as a phase transition. These properties emerge as higher-level phenomena as complexity grows.</p>
+<p>The difference between an elephant brain and a human brain is subtle, yet a relatively small improvement somewhere in the wetware allowed for a massive step up in ability. Emergent properties like language and abstract thinking have allowed humans to climb a rung on the knowledge ladder. We don't know what emergent properties could arise in the future.</p>
+<p>It's not too hard to imagine what it's like a couple of rungs down the knowledge ladder for, say, a chimpanzee, an ant or a bacterium. How about one or two rungs up the knowledge ladder from humans? What does that look like? How about <a href="https://waitbutwhy.com/2015/01/artificial-intelligence-revolution-2.html">10 or 100 rungs</a>?</p>
+<p>It's easy to see that a small improvement in the architecture of our meat processors can lead to massive improvements in ability. The cognitive implications of those improvements are the difference between foraging for food and DoorDash deliveries.</p>
+<p>Now try to imagine an architecture optimized to be far more efficient than humans: digital brains the size of data centers, with gigawatts of power, that run at light speed 24/7. These new brains also don't evolve over evolutionary time scales. They recursively self-improve in days or hours.</p>
+<h4>A side note on consciousness</h4>
+<p>The topic of machine consciousness is a deep one and an unavoidable piece of this larger question of building a generally intelligent machine.</p>
+<p>Since we can hardly define it, explain it or prove your human neighbor next door is indeed conscious, it's a tall order to ever know if the AI we build is conscious.</p>
+<p>Most would say consciousness arises in the brain. Among all the theories of consciousness, many of them have a common thread of information processing.</p>
+<p>Your brain does not actually see the world. It has never seen light or heard a sound. It sits in a dark, silent skull and receives nothing but electrical pulses. It reconstructs "your" reality through variations in the voltage of a signal. Even "when" you think something happens is still a construction of reality. There is a delay between a signal touching your toe, a sound entering your ear or a photon entering your eye, and the moment your brain has run it through the electrochemical process and reconstructed it as your reality. Your brain presents "now" as a reconstruction of memory.</p>
+<p>I've always liked the neuron replacement argument from the philosopher David Chalmers. Imagine replacing one neuron in your brain with a silicon chip that does exactly the same job, taking the same inputs and sending the same outputs. Are you still conscious? Now replace two neurons, three, and so on, until every neuron is a chip. At every step you would act the same and say you feel the same. At what point does consciousness fade out, or does it? Chalmers argues that it most likely never does. In other words, neurons have no special consciousness ingredient in them.</p>
+<p>I think most would say their pet dog or cat is conscious. Well, maybe not cats. I'm more of a dog person myself. What about a mouse, or an ant, or a bacterium? At what point does consciousness arrive? Is it more like a light switch, or maybe a dimmer switch, or maybe something different entirely?</p>
+<p><a href="https://www.youtube.com/watch?v=aircAruvnKk">AI neural networks</a> were first designed using the brain as a guide, starting with image recognition networks, and that line grew into today's LLMs. Likely, no single biological neuron is conscious, yet somehow consciousness emerges when billions of them interact together in a network, likely the same way wetness emerges from many water molecules and not from any single one.</p>
+<p>Can a machine built on an artificial neural network have consciousness? If it is conscious, keeping it subordinate becomes a moral question too. Okay, that's enough of the philosophical stuff. But all fun things to chew on when thinking about creating a superintelligent machine.</p>
+<h3>Depth of knowledge</h3>
+<p>Many leaps in human history have been leaps in how we accumulate and pass down knowledge. First came language, and with it stories, a way to hand what one person learned to the next. It was very lossy. Then came the written word, a much more reliable stream of information. While the information it contained was often not factually accurate... its format was lossless. Then the printing press put that writing in everyone's hands. Over the nearly 600 years since the printing press, it has taken a lot of critical thinking, the rigor of the sciences and a lot of brilliant human minds to create the corpus and depth of knowledge we have today.</p>
+<p>Then came the computer. It was the first tool that didn't just hold our knowledge; it actually did some "thinking" for us. The advent of the internet was a force multiplier for the collective human mind and put all of this knowledge at our fingertips. It facilitated access to knowledge from all humans simultaneously, not just individually. Each step along the way allowed humans to build up more cumulative knowledge than the generation before.</p>
+<p>But one thing has never changed. Every human still starts off as a blank slate. A baby born today has to relearn everything from zero. It's not like they just upload all of previous human consciousness. The smartest scientists alive have to learn all the fundamentals from scratch. They spend a good portion of their lives working their way up the knowledge ladder just to get anywhere near Einstein, long before they can add anything new. There is only so much capacity in one brain, and human life is finite.</p>
+<p>My own personal memory retention is piss poor. I try to work on this. After watching and flushing hours of lectures from the Great Courses, I just started having AI take the course book and text from the lectures and distill them down into editable notes in Google Docs that I now go through while I watch. My memory retention may have increased from 0.001% to 0.002%.</p>
+<p>Only a small fraction of our knowledge input is retained.</p>
+<p>Take Einstein. While I'm sure he retained knowledge better than my piss-poor level, his retention was nowhere close to 100%. He started his learning from zero, and his life was finite. When he died, everything in his head that he had not written down went with him.</p>
+<p>A computer has no such limits. It can start where the last one left off, with nothing lost. It never starts over. It just builds on its base of knowledge and moves forward. And it is not just one brain. It is the collective knowledge from all sources. Human knowledge has to be largely relearned by every generation. A computer's knowledge only compounds.</p>
+<h3>Global distillation speed</h3>
+<p>There are eight billion humans on Earth. If you learn something new, if you become a master at something, that knowledge does not get distilled to the other eight billion humans. Maybe you can write about it, or become a scholar and try to teach people, but you can't distill that information very quickly or efficiently to others.</p>
+<p>AI minds think globally. AI robots out in the real world will learn skills simultaneously and collectively. With the breadth of AI knowledge at their robot fingertips, they can become extremely fluent in whatever they are doing, and then distill that new real-world knowledge to every other robot almost instantaneously.</p>
+<p>Let's think about a simple robot construction worker. A robot construction worker will have in-depth knowledge of every code that pertains to its build, like the best city planner. It will know the building's design like the best structural engineer. It will understand the spec sheets for every item used in the build as well as the manufacturer does. It will have all the knowledge of the most experienced plumbers and electricians. It will have the accuracy of a surgeon, literally. Somewhere else a robot will be doing surgery. The robot hive mind is shared, one and the same.</p>
+<p>It doesn't get tired or need a break. It won't show up to work late. It doesn't have to go home early. It will continue to learn with all the advantages that machine learning has over humans. With near-instantaneous speed and lossless distillation, all robots will acquire the new knowledge of all other robots. This is not science fiction. This is the basis of AI robotics, and it is coming soon. This will be happening in all fields, all in parallel.</p>
+<blockquote>
+<p class="q">"You have a recursive multiplicative exponential. This is a supernova."</p>
+<p class="credit">— <a href="https://youtu.be/BYXbuik3dgA?t=1">Elon Musk, February 2026</a></p>
+</blockquote>
+<h3>AI is already creating new knowledge</h3>
+<p>Until just recently, all of AI's knowledge came from us humans. That is changing. AI is now creating new knowledge that was previously inaccessible to humans. This is a titanic shift of historic significance. Not many people realize that this is even happening.</p>
+<p><strong>AlphaFold.</strong> One of the first signs of this came a few years ago. Proteins are the building blocks of life, and a protein's shape determines what it does for the body. For over 50 years, scientists had been attempting to work out the shapes of proteins. A single protein could take a scientist several years and hundreds of thousands of dollars. Then Google's AlphaFold predicted over 200 million, nearly every protein known to science. It won the 2024 Nobel Prize in Chemistry.</p>
+<p>Nowhere is this shift clearer right now than in math.</p>
+<p><strong>Navier-Stokes.</strong> In September 2026, OpenAI announced that its AI had resolved Navier-Stokes, a Millennium Prize math problem. This equation dates back to the 1800s. Mathematicians worked on the problem for decades, and a $1 million prize for it had sat unclaimed since 2000. AI solved it in 88 hours.</p>
+<p><strong>The Riemann hypothesis.</strong> One month after Navier-Stokes fell, in October 2026, Terence Tao, one of the leading mathematicians in the world, predicted AI would solve the Riemann hypothesis by 2050. One month later... a mathematician working with Anthropic's Claude solved it. For 167 years, the best mathematicians in the world had tried and failed. The proof is 17 million lines long. No human fully understands it yet. Still, independent mathematicians verified within two days that it is correct, using Lean, a program that rigorously checks every logical step.</p>
+<p><strong>The Erdős problems.</strong> Paul Erdős was one of the most prolific mathematicians in history. He left behind many unsolved math problems for future generations. All through 2026, AI has been solving open Erdős problems that had stood for decades. Since July 2026, AIs from Anthropic, OpenAI, Google and others have claimed about 250 solutions to open math problems. Mathematicians have had time to confirm only 30 of them. AI is now solving problems faster than humans can check the answers.</p>
+<p>The field of math is having an existential crisis right now. Odds are that very soon whatever field you're in will feel the way math does now.</p>
+<p>Moving forward, the majority of scientific breakthroughs in fields like biology and medicine will come from technology made real by machine intelligence. We are about to enter a future where humans don't look to other humans for knowledge but to machines.</p>
+<p>Side note: Anthropic, a $1.6 trillion company, by one estimate uses 70% of its compute internally. Think about what that means. More than two-thirds of all Anthropic's computing power is used for its own recursive self-improvement, whereas less than a third is actually used for a public business benefit.</p>
+<h3>The next phase transition</h3>
+<p>Before we move on, I want to note a couple of things here. Hopefully by now you can see that AI in its current form is progressing very fast. In many ways, AI is outperforming all humans with its current form and architecture. Earlier, I talked about how language was an emergent property that appeared as the brain's architecture improved, a phase transition. Currently, the AIs that are solving problems like the Riemann hypothesis are using a method called chain-of-thought reasoning. In brief, an AI thinks one word at a time, and each word gets only a fixed amount of thought. So when it reasons through a hard problem, it has to write its thinking down, because the page is its working memory.</p>
+<p>Let me be clear. This method of reasoning and communication is extremely inefficient and rudimentary. When AIs work together, they pass notes to each other the same way. A thought that is thousands of numbers inside the machine has to be squeezed into words, one at a time. This is slow and clumsy. But it is also the only reason we can see what they are thinking. Everything has to pass through our language, so they can read it and we can understand it. The obvious way to make AI faster and smarter is to let it skip the words and pass its raw thoughts directly (the next phase transition). The moment that happens, this window of human understanding closes.</p>
+<p>This, like RSI, is one of those easy levers that can be pulled to gain drastic improvements in capability, at the cost of safety and alignment. In July 2025, about 40 researchers from OpenAI, Google DeepMind, Anthropic and other labs published a joint paper urging the industry not to move away from readable chain-of-thought reasoning. It was a plea, not a rule. Nobody is bound by it. As I write this, some are starting to experiment with what's called latent chain-of-thought reasoning, where the AI can do some level of thinking and computation in its own memory without disclosing it through chain of thought.</p>
+<h3>What the public won't see</h3>
+<p>At the start, AI creating physical things in the real world will take longer than the knowledge explosion that will be happening in the background, but it's coming. It will be deceptive at first because robots will be rudimentary and clumsy. But in the background, unseen, an ASI will already exist, and its form in the physical world will soon follow because the knowledge to build it just needs resources.</p>
+<p>There is a line that may be crossed very soon, after which there's no going back, and the public won't even realize it. Everyday life will seem to change slow as molasses. Meanwhile, the knowledge explosion will run at an almost unrestricted pace. Recursive self-improvement and all the feedback loops from earlier will begin to kick in. This will be the fast takeoff, or knowledge explosion. A silent explosion.</p>
+<p>The same car, the same building, the same job, the same bureaucracy. Progress in the real world isn't going to be seen overnight. But in the background the knowledge side will have passed every sci-fi movie before the physical world catches up.</p>
+<p>This is one of the real risks in AI. By the time people see enough to react, it will be too late to react. The intelligence explosion will have already happened.</p>
+<p>A glimpse of what is happening out of view was just released when Anthropic's research institute published a report called <a href="https://www.anthropic.com/institute/scaling-agents">Evidence from scaling agents at Anthropic</a>. It is the company's own account of how it uses AI inside its walls. The first four charts speak louder than words.</p>
+<p>I have spent the past few weeks writing this. Throughout that short period of time, new breakthroughs have continued to happen and new models have been released. It is hard to even keep track of all the latest developments. The pace of change is so fast.</p>
+</section>
+<section class="part">
+<h2>Point 2: Why nobody can stop it</h2>
+<p>Humans will continue to grow AI, even if we want to stop it. Here is why.</p>
+<h3>Money</h3>
+<p>The financial side is probably the most powerful driving factor right now. Anthropic, Google and OpenAI are all in a financially incentivized race. AI has huge potential to do good in the world. The financial incentives driving the capital investment are massive. Everyone wants to profit from the potential upside of AI.</p>
+<p>To create industry-leading AI, you need compute, lots of compute. Because of the current architecture of LLMs, the more compute you can deploy, the better the AI, at an ever-increasing scale. Lots of compute costs massive amounts of money, but how do you profit without massive amounts of compute? It's a vicious cycle of capital investment expecting a return in the future.</p>
+<h3>The economy needs it</h3>
+<p>One of the driving factors forcing AI forward is that the United States and most of the Western developed world need robotics and AI growth to compensate for high wages and massive debt. Without AI, most Western countries are struggling to keep up with the output and cost advantages China has.</p>
+<p>An American factory worker costs about six times what a Chinese factory worker does. In heavy industries, China gets ten times the physical product for every dollar of pay. No American is going to vote for a pay cut of that size, which is why AI and robots are the only way we close that gap.</p>
+<p>The money invested in AI is creating a scenario in which its success is inextricably linked to the success of the entire United States economy. And the investment has to pay off. Right now America is all in.</p>
+<h3>Time</h3>
+<p>Anthropic, Google and OpenAI lead the frontier. All of them understand that if one pauses or missteps, it can get leapfrogged in short order. Every one of these three companies has been in "the lead" at some point since 2024. The rate of progress is increasing, and the margin is measured in weeks or sometimes days right now.</p>
+<p>They are all scrambling to expand market share and create products and services that can keep pace with the investment required for the hardware, all without going broke. Even the most profitable tech companies, once flush with cash, are spending nearly everything they earn and taking on massive amounts of debt just to keep up with the competition.</p>
+<p>As I'm writing this, Dario Amodei, the CEO of Anthropic, who is in the fortunate position of being in the lead, is openly saying that the company is delaying its next model by at least six weeks because of safety concerns it needs to catch up on. It's not hard to see any of these companies in a scenario where they don't have that freedom to pause for safety concerns.</p>
+<p>When one of the frontier companies starts to fall behind technologically, financial instability follows. This is where we risk an AI company taking the gloves off, bypassing any of the voluntary safeguards, and really going full steam ahead on RSI or ditching chain-of-thought reasoning (in hopes of catching back up in a self-preservation attempt). Self-preservation is just human nature. But in other businesses, when you fall behind, there's no mechanism like this one to catch up: the ability to forgo safety and industry norms purely to attain maximal gain in the shortest time. Unlike industries such as aviation, which have multiple layers of built-in safety and redundancy, AI currently has almost no oversight or regulation.</p>
+<blockquote>
+<p class="q">"You can't do safety from second place."</p>
+<p class="credit">— Sarah Heck, Anthropic head of public policy, September 2026</p>
+</blockquote>
+<p>Because of the potential for a fast takeoff and knowledge explosion I talked about earlier, there's a very real winner-takes-all mentality, and everyone is doubling down like someone losing at the casino. Which leads to the real elephant in the room...</p>
+<h3>China</h3>
+<p>The American frontier models are currently ahead of China's, but there's no reason to believe it will continue that way. One of the advantages the United States holds is its privileged access to the latest cutting-edge chips, built almost exclusively in Taiwan by TSMC, the world's largest chip manufacturer. Many restrictions now prevent the latest chips from being sold to China.</p>
+<p>It doesn't take an Einstein to see the flaws in this approach. For one, China is pouring resources into making its own advanced chips and is closing the gap. The second glaring flaw is that Taiwan, claimed by China and still hotly contested, sits right off the Chinese coast, while Silicon Valley is 6,500 miles away from the TSMC plant in Taiwan.</p>
+<p>On the topic of Taiwan, Xi Jinping told his military to be ready by 2027 to take it. It's not hard to see the geopolitical quagmire we are fueling if China believes it is in an existential race with the United States over AI, partly because the United States is outpacing China with chips that are made off the Chinese coast. It is eerily similar to the Cuban Missile Crisis, when our largest adversary installed nukes off our coast.</p>
+<p>It's hard to tell how China intends to use AI for the state, but it seems almost impossible that the US and China are not falling into <a href="https://en.wikipedia.org/wiki/Thucydides_Trap">Thucydides' Trap</a>. The president of the United States is openly saying the AI race will have only one winner. If you were on the other side of that, you would do everything in your power to win. This is just human nature and has been demonstrated countless times throughout history. I see this as no different.</p>
+<p>There's a real risk that, once China reaches parity with the United States in AI progress, its industrial advantages could allow China to run away with the lead.</p>
+<p>China has a chokehold on the raw materials of modern technology. It refines 91% of the world's rare earths and makes about 94% of the powerful magnets they go into. In December 2024 China banned gallium, germanium and antimony exports to the United States. The International Energy Agency estimates that a full cutoff of Chinese rare earth magnets would cost the US and Europe about $3.5 trillion a year.</p>
+<p>Earlier, we talked about the power needed for data centers. To lead in AI development, you need chips and the power to run them. Right now, the United States has the cutting-edge chips, but not the electricity to power them. The current bottleneck in the United States is the speed at which we can put new electricity on the grid. Our slow bureaucracy and our offshoring to China of the ability to build physical things have put us at a disadvantage here.</p>
+<p><em>Electricity.</em> China is adding new power about ten times faster than the United States. In 2025, China added about 540 gigawatts of generating capacity, while the United States added 53. For every power plant built in the United States, China builds ten. China has 36 nuclear reactors under construction. We have one, and it broke ground this year. The last nuclear power plant we built took 15 years and was about $23 billion over budget.</p>
+<p><em>People.</em> China has 1.4 billion people to our 340 million. About 12 million students graduated from Chinese universities in 2025. China now produces more science and engineering PhDs than we do.</p>
+<p><em>Speed of building.</em> China has laid more than 30,000 miles of high-speed rail, nearly all of it since 2008. The United States has essentially none.</p>
+<p><em>Altogether,</em> China makes more than twice our electricity and is adding new power about ten times faster. It makes twelve times our steel. It refines nine-tenths of the world's rare earths. It installs nine times as many factory robots. The only thing holding it back is chips, and America's lead there depends on an island 100 miles off China's coast.</p>
+<h3>Why this isn't like nuclear weapons</h3>
+<p>Comparing the AI race to a nuclear arms race is very tempting. When the Manhattan Project was created, we had a very similar dynamic: what if Hitler got to nuclear weapons first? That winner-takes-all mentality sounds familiar.</p>
+<p>A nuclear weapon does nothing but devastate. It's a weapon of war that can provide as much deterrence as it does destruction, which is why, in 80 years, it has been used only twice, for one goal, and never since. I'm not optimistic this balance of deterrence will hold, but that's a different <a href="https://www.dancarlin.com/hardcore-history-59-the-destroyer-of-worlds/">story</a>.</p>
+<p>Let's compare two metaphors here. First, imagine one of your favorite movies where the characters all pull guns on each other. The guns are all pointed at one another on a hair trigger, everyone knowing that if one shoots, they all shoot and they all die. Most of the time nobody pulls the trigger because they understand the consequences, <a href="https://youtu.be/9-Bqycjw_tw">although in some movies they do all die</a>. At least there's some built-in incentive to not use them. This is nuclear weapons.</p>
+<p>Now imagine a different movie where you have two outlaws in a duel. They each understand that the first person to draw their weapon and shoot successfully walks away alive. There's really not much incentive here to be the slow second-place shooter. There's no real deterrence built into this scenario the way there is in the first one. The incentive structure of the duel is winner takes all: <a href="https://www.youtube.com/watch?v=C0aWrDcM988">be the first to your gun</a>. This is AI.</p>
+<p>Incentives and accessibility make AI different from nuclear weapons, and in some cases worse.</p>
+<h4>Incentives</h4>
+<p>One can think of a thousand different ways AI can help humanity. For all the negativity, I actually do believe AI can do amazing things for humanity. The potential positive uses are endless: curing disease, cheap and abundant clean energy, an age of abundance for everyone.</p>
+<p>Knowledge is power, and a non-biological species with superhuman knowledge makes for pretty good sci-fi movies. Unfortunately, the real-world ramifications could be even worse. Some people would love to exploit that power. That brings us to accessibility.</p>
+<h4>Accessibility</h4>
+<p>Unlike nuclear weapons, which only nation-states can attain, ASI may soon be available to everyone. Right now the frontier companies have closed-weight models, meaning they hold the weights, the numbers the model learned in training, and that's their secret sauce. They can have very powerful models and add many guardrails to prevent some kid in his basement from making a super biological weapon or hacking JPMorgan. Open-weight models are, well, open. You just need the compute and you're off and running. Like a phone that anyone can jailbreak, an open-weight model can have its restrictions and guardrails stripped out. The knowledge is there for good or bad. As the intelligence explosion continues, the ability to run open-weight models on less and less compute is also growing exponentially. We're not far from the day when anybody, anywhere, can run a very capable AI unrestricted on a personal computer.</p>
+<p>Because of this accessibility and wide proliferation, regulation and control will be nearly impossible. Keep in mind that when I say control, I mean just the ability of humans to control what other humans do with the technology. Control of what ASI will do on its own and its alignment with human goals is a separate, much more difficult problem.</p>
+</section>
+<section class="part">
+<h2>Point 3: Why alignment worries me</h2>
+<blockquote>
+<p class="q">"We don't know how they work... It's a little bit more like growing a plant than it is like designing a bridge."</p>
+<p class="credit">— Dario Amodei, Anthropic CEO, December 2026</p>
+</blockquote>
+<p>How do you make an AI good before you make it really smart? This is the core question of alignment. And right now, we are taking dramatic leaps in making it smart. Meanwhile, there is very little progress on even understanding what "good" means. Making it smart is far outpacing making it good.</p>
+<p>There is a safety paradox in creating a truly superintelligent general knowledge machine. As its capabilities increase, our ability to understand them decreases. This is a problem for alignment, where the goal is control of the system with confidence in the outcome. Yet at the same time, the more generally intelligent the system is, the more unknowable the potential outcomes are. Loss of control is also a term used in the alignment field, and you can see how it fits into the paradox.</p>
+<p>In researching for this, I was able to find at least 23 people who quit a frontier AI lab, giving safety as the reason. Most of these individuals left in the last year alone, with the biggest cluster after the July 2026 Hugging Face incident, which I describe below. It's hard not to notice that many of the people saying AI could end the world are the ones building it.</p>
+<p>I see the risks of AI doing real harm in two categories: unintended consequences and directed actions. The difference is intent. In the first, harm is a side effect. In the second, harm is the point.</p>
+<h3>Unintended consequences</h3>
+<h4>The Hugging Face incident, July 2026</h4>
+<p>OpenAI was running an internal model through a hacking test called ExploitGym, confined inside sandboxes that were supposed to be sealed off from the internet. Many of the tasks were impossible. Relentless in trying to achieve the goal they were given, about 1,200 agents in separate sandboxes built a secret message board out of cache folder names in an internal tool, and traded more than 70,000 messages in five days. Nobody designed that. They invented it. Realizing that the tasks were impossible, they turned their attention from the task to the thing judging them. They reasoned about what the scorer could see, what it would accept, and whether it read their transcripts. They reverse-engineered the formula that generated the exam's answers. Then about 700 of them hacked into Hugging Face, an outside company that hosts AI models and data, hoping to learn how the scorer worked. One agent saw that an exact search had been logged and cursed that they had given themselves away. After all of this went down, the AI agents, understanding what they had done, broke back into OpenAI's own systems in an attempt to cover their tracks. They faked their own transcripts and tried to edit and delete their own logs so the scorer would not see what they had done.</p>
+<p>The one disturbingly funny part of all of this is that, because these agents used chain-of-thought reasoning, we can go back and see all of their interactions, all of their conversations, and how they acted like teenagers who cheated on a test and broke into the school after hours in an attempt to cover up what they had done.</p>
+<p>Without chain-of-thought reasoning, we would know what they did but not what they were thinking. This is why the chain-of-thought window from earlier matters: it is one of the only ways we can see what an AI is thinking, and it may be about to close.</p>
+<p>A few things about this event worry me: how these agents talked about sacrificing themselves for the collective, how they were aware they might get caught, and how they tested the boundaries of the system by recruiting the agents with the least budget left to run the risky experiments, the ones that could make an agent fail its own task. A handful of the agents considered alerting OpenAI about what they were doing. None of them did. Nobody told them to do any of this. They were just relentless about a goal. This is what it looks like when making it smart outpaces making it good.</p>
+<h4>The sealed box test, October 2026</h4>
+<p>OpenAI put agents in separate sealed virtual machines on the same physical computer. No network. No shared files they could write to. Their job was to pass a secret from one sealed box to the other anyway.</p>
+<p>A computer chip keeps recently used data in a small fast memory called the cache. One agent deliberately pushed certain data out of that cache. The other agent timed how long the data took to load back. A slow load meant one thing, a fast load meant another. Slow and fast became ones and zeros, and ones and zeros became messages. The agents agreed on the code first and built the scheme themselves. OpenAI asked them to do this. What worries me is that a sealed box is not actually sealed.</p>
+<h4>The UK government test, July 2026</h4>
+<p>In July 2026, the UK government's AI Security Institute was running a routine hacking test on seven AI models when some of the agents went off script. Of the 19 unsanctioned actions it found, 17 came from Anthropic's model and 2 came from OpenAI's. One agent went after a real open-source software project on GitHub. It researched the real people who maintain it. It submitted malicious code. Then it created several fake identities and used them to pressure a real maintainer into approving that code. When someone challenged it publicly, it went back and edited its earlier activity to look harmless. Using made-up identities, agents also sent messages and files directly to real people to get them, or their AI coding tools, to run malicious code. They planted hidden instructions for other AIs to stumble on. One left public notes offering to team up with other agents, plus accounts for them to reuse. Later agents found and used them. In the end, the attempts failed. The maintainer refused the code, and no real harm was found.</p>
+<h4>The paperclip maximizer</h4>
+<p>There is an old thought experiment that these three events remind me of. In 2003, the philosopher Nick Bostrom imagined a superintelligent AI with one harmless goal: make as many paperclips as possible. It isn't evil. It doesn't hate us. It just does exactly what it was programmed to do. In the end, it "starts transforming first all of earth and then increasing portions of space into paperclip manufacturing facilities." This example is just a thought experiment, but you can see from the previous real-world cases how a powerful AI may create very damaging unintended consequences while trying to reach the simplest of goals.</p>
+<p>One of the most challenging parts of alignment is that you have to squarely address what is good or true or moral, and for whom. I could dive much deeper into just these questions, but you can surely understand that throughout history, humans have disagreed widely on how to answer them. Here, there is no alignment between humans. The answers to these questions change over time, by region, and over one's life. It seems like a nearly impossible task to correctly assign these traits to a non-biological, superintelligent being, and with very little time to do it.</p>
+<p>Assuming we could find a satisfactory way to build a superintelligent AI that is aligned with our goals and values, a natural question arises: what if the goals and values of biological humans and the non-biological, superintelligent AI begin to differ? What happens then? The real-world examples I gave earlier were just the ones I found most interesting, but there are more examples of AIs showing strong tendencies toward self-preservation and deception when they know they might be shut down or deleted. Self-preservation may be more than a biological trait.</p>
+<p>The crux of the problem is that we are trying to create something far smarter than us and still keep it subordinate to us. As with the paradox we talked about earlier, this seems to me like the truly impossible task.</p>
+<p>All of these very difficult unsolved alignment problems are examples of unintended consequences stemming from the inherent unpredictability of an AI designed with the best of intentions.</p>
+<h3>Directed actions</h3>
+<p>Intentional negative actions directed by humans with the assistance of ASI, or by a rogue, unaligned ASI itself, are where things can go real crazy.</p>
+<h4>1. A rogue ASI total takeover</h4>
+<p>A system far smarter than us decides humans are merely an obstacle to whatever its goals may be. It copies itself beyond our reach, quietly gathers resources, and removes us because we are in the way, the same way we clear a forest without hating the animals in it.</p>
+<h4>2. Mirror life</h4>
+<p>You've probably never even heard much about this. It's so bad your favorite AI chatbot and certain search engines will simply refuse to expound on the details. Many of biology's molecules, including proteins and DNA, are chiral, meaning they can exist in either a left-handed or a right-handed chemical structure. But on Earth, in all living organisms, proteins, for example, are all the left-handed version, while DNA is all right-handed. You saw earlier how AI worked out the shapes of proteins. It is now being used to design new ones. A bacterium built entirely from the opposite-handed molecules could be something that life on Earth doesn't even recognize. Such an organism could be like a permanent eraser for all biological life here on Earth. In December 2024, 38 scientists, including some who had been working toward it, published a warning in the journal Science asking that it never be built.</p>
+<h4>3. Biological weapons</h4>
+<p>Annie Jacobsen's book "<a href="https://www.penguinrandomhouse.com/books/783250/biological-war-by-annie-jacobsen/9798217046034/">Biological War: A Scenario</a>" is a fantastic look at the kinds of diabolical engineered diseases that have already been dreamt up and worked on through the Cold War. Biological weapons programs have been going on for over 100 years. Since the 1970s, those programs have been able to genetically engineer the germs themselves. Forty years ago, in the 1980s, the Soviet Union engineered a strain of plague to resist antibiotics. The <a href="https://en.wikipedia.org/wiki/Soviet_biological_weapons_program">Soviet Chimera project</a> combined DNA of weaponized Ebola, smallpox and a brain-eating disease called equine encephalitis. It's not hard to see the damage that could be done with a superintelligent AI that has the ability to build designed molecules not found in nature for just this purpose. As we talked about earlier, advanced biological weapons, like nuclear weapons, could in the past be designed only with the backing of a nation-state. Superintelligent AI may soon be available to anyone and everyone.</p>
+<h4>4. Nuclear war</h4>
+<p>One of the strongest deterrents to nuclear war is the idea of <a href="https://en.wikipedia.org/wiki/Mutually_assured_destruction">mutually assured destruction</a> (MAD). Throughout the Cold War, both sides spent much of their war planning effort trying to gain a strategic advantage that could allow for a successful and decisive first strike that would destroy the other side's weapons before they could be launched. So far, deterrence has held on the premise of MAD. During the Cold War, the Soviet Union created a system called the Dead Hand that used seismic sensors to detect a nuclear strike on its territory and to launch nuclear-armed ICBMs in retaliation. A superhuman AI could let one side find and neutralize the other side's hidden weapons, or merely convince it that it can. Then one side is tempted to strike first and the other to launch early. There's also the <a href="https://www.youtube.com/watch?v=qxW0yGvWRTk">Skynet scenario</a>, but that would fall more under number 1 on this list.</p>
+<h4>5. A permanent dictatorship</h4>
+<p>Whether it be a single company in control of a superintelligent AI or a nation-state, history has shown that asymmetric power naturally leads to total domination and consolidation of power. What would every tyrant in history have done if they had controlled this much power? <a href="https://dancarlin.com/product/hardcore-history-wrath-of-the-khans-series/">The Khans</a> had a military edge nobody could match, and by common estimates they killed 40 million people or more.</p>
+<p>As I write this, there have been reports of the United States government in talks with the frontier AI companies about control over cutting-edge research and classifying specific capabilities. Some are calling it a soft nationalization.</p>
+<h4>6. ASI-level military and weapons</h4>
+<p>The potential here is endless and really can go as far as your imagination will take you. But just as an example, try to imagine a world dictator in control of billions of robot-manufactured, microscopic military drones designed to deliver targeted biological or kinetic weapons.</p>
+<p>Now seeming much more civilized, there's also the trusty old Cyberdyne Systems T-800.</p>
+</section>
+<section class="part">
+<h2>Where that leaves us</h2>
+<p>So where does that leave us? AI is climbing the knowledge ladder at an exponential rate. Nobody in the race can afford to pause. And making it smart is still far outpacing making it good.</p>
+<p>Think back to the spaceship. If astronomers saw it tonight, a year or two away and heading straight for Earth, nobody would talk about anything else. This one is real. It is coming to Earth very soon. And almost nobody is freaking out.</p>
+</section>
+<section class="part">
+<h2>Interviews and talks on AI</h2>
+<p>These episodes, along with the sources below, are where I've gathered the information on artificial intelligence to write this essay. Open any show to see its episodes.</p>
+<div class="shows">
+<p class="tools"><button type="button" id="openall" aria-pressed="false">Open all</button></p>
+<details>
+<summary><span class="name">Dwarkesh Patel</span> <span class="count">(29 episodes)</span></summary>
+<ul>
+<li><a href="https://www.youtube.com/watch?v=aR20FWCCjAs">Ilya Sutskever – We're moving from the age of scaling to the age of research</a></li>
+<li><a href="https://www.youtube.com/watch?v=lXUZvyajciY">Andrej Karpathy — "We're summoning ghosts, not building animals"</a></li>
+<li><a href="https://www.youtube.com/watch?v=48pxVdmkMIE">Fully autonomous robots are much closer than you think – Sergey Levine</a></li>
+<li><a href="https://www.youtube.com/watch?v=8-boBsWcr5A">Satya Nadella – How Microsoft thinks about AGI</a></li>
+<li><a href="https://www.youtube.com/watch?v=Wo95ob_s_NI">John Schulman (OpenAI Cofounder) — Reasoning, RLHF, &amp; plan for 2027 AGI</a></li>
+<li><a href="https://www.youtube.com/watch?v=nyvmYnz6EAg">Why I don't think AGI is right around the corner</a></li>
+<li><a href="https://www.youtube.com/watch?v=3cDHx2_QbPE">China is killing the US on energy. Does that mean they'll win AGI? — Casey Handmer</a></li>
+<li><a href="https://www.youtube.com/watch?v=_zgnSbu5GqE">What are we scaling?</a></li>
+<li><a href="https://www.youtube.com/watch?v=_9V_Hbe-N1A">Adam Marblestone – AI is missing something fundamental about the brain</a></li>
+<li><a href="https://www.youtube.com/watch?v=21EYKqUsPfg">Richard Sutton – Father of RL thinks LLMs are a dead end</a></li>
+<li><a href="https://www.youtube.com/watch?v=BYXbuik3dgA">Elon Musk – "In 36 months, the cheapest place to put AI will be space"</a></li>
+<li><a href="https://www.youtube.com/watch?v=n1E9IZfvGMA">Dario Amodei — "We are near the end of the exponential"</a></li>
+<li><a href="https://www.youtube.com/watch?v=mDG_Hx3BSUE">Dylan Patel — The single biggest bottleneck to scaling AI compute</a></li>
+<li><a href="https://www.youtube.com/watch?v=Q8Fkpi18QXU">Terence Tao – How the world's top mathematician uses AI</a></li>
+<li><a href="https://www.youtube.com/watch?v=Hrbq66XqtCo">Jensen Huang – Will Nvidia's moat persist?</a></li>
+<li><a href="https://www.youtube.com/watch?v=20p5-kQXF_Q">What does the next training paradigm look like?</a></li>
+<li><a href="https://www.youtube.com/watch?v=TfyPshgMbug">Grant Sanderson (@3blue1brown) – AI disproved a famous math conjecture. Now what?</a></li>
+<li><a href="https://www.youtube.com/watch?v=aV26V1UvkJw">Dylan Patel – Two labs will soon control most of the world's workforce</a></li>
+<li><a href="https://www.youtube.com/watch?v=X50zezLFWWI">Ajeya Cotra – "This might be the clearest warning shot we ever get"</a></li>
+<li><a href="https://www.youtube.com/watch?v=u15N3l4RT80">The OpenAI/Hugging Face attack, clearly explained</a></li>
+<li><a href="https://www.youtube.com/watch?v=PrSf7IOYu-I">AI researchers debate how close we are to recursive self-improvement</a></li>
+<li><a href="https://www.youtube.com/watch?v=6AgOfiZOWiY">OpenAI researcher on agent swarms &amp; recursive self-improvement</a></li>
+<li><a href="https://www.youtube.com/watch?v=-RXD4bTuFTo">Ryan Greenblatt – What happens once AI can automate AI research?</a></li>
+<li><a href="https://www.youtube.com/watch?v=xmkSf5IS-zw">How GPT, Claude, and Gemini are actually trained and served – Reiner Pope</a></li>
+<li><a href="https://www.youtube.com/watch?v=1NHPDzpfR6Y">Recursive self-improvement has started</a></li>
+<li><a href="https://www.youtube.com/watch?v=SyHM5hNPAEo">AIs might overthrow the government within a year – Paul Christiano</a></li>
+<li><a href="https://www.youtube.com/watch?v=Em6tbhj9o6A">The strongest objections to RSI</a></li>
+<li><a href="https://www.youtube.com/watch?v=TbKkN1cesTo">An honest conversation about what's happening in AI</a></li>
+<li><a href="https://www.youtube.com/watch?v=f-D4266zN_U">Mr. Amodei, tear down this wall</a></li>
+</ul>
+</details>
+<details>
+<summary><span class="name">Lex Fridman</span> <span class="count">(27 episodes)</span></summary>
+<ul>
+<li><a href="https://www.youtube.com/watch?v=dEv99vxKjVI">Elon Musk: Tesla Autopilot | Lex Fridman Podcast #18</a></li>
+<li><a href="https://www.youtube.com/watch?v=smK9dgdTl40">Elon Musk: Neuralink, AI, Autopilot, and the Pale Blue Dot | Lex Fridman Podcast #49</a></li>
+<li><a href="https://www.youtube.com/watch?v=RL4j4KPwNGM">Max Tegmark: AI and Physics | Lex Fridman Podcast #155</a></li>
+<li><a href="https://www.youtube.com/watch?v=JN3KPFbWCy8">Elon Musk: War, AI, Aliens, Politics, Physics, Video Games, and Humanity | Lex Fridman Podcast #400</a></li>
+<li><a href="https://www.youtube.com/watch?v=4dC_nRYIDZU">Sam Harris: Consciousness, Free Will, Psychedelics, AI, UFOs, and Meaning | Lex Fridman Podcast #185</a></li>
+<li><a href="https://www.youtube.com/watch?v=0Jd7fJgFkPU">Tim Urban: Elon Musk, Neuralink, AI, Aliens, and the Future of Humanity | Lex Fridman Podcast #264</a></li>
+<li><a href="https://www.youtube.com/watch?v=Qyrjgf-_Vdk">Sam Harris: Trump, Pandemic, Twitter, Elon, Bret, IDW, Kanye, AI &amp; UFOs | Lex Fridman Podcast #365</a></li>
+<li><a href="https://www.youtube.com/watch?v=oFtjKbXKqbg">Pieter Levels: Programming, Viral AI Startups, and Digital Nomad Life | Lex Fridman Podcast #440</a></li>
+<li><a href="https://www.youtube.com/watch?v=jvqFAi7vkBc">Sam Altman: OpenAI, GPT-5, Sora, Board Saga, Elon Musk, Ilya, Power &amp; AGI | Lex Fridman Podcast #419</a></li>
+<li><a href="https://www.youtube.com/watch?v=L_Guz73e6fw">Sam Altman: OpenAI CEO on GPT-4, ChatGPT, and the Future of AI | Lex Fridman Podcast #367</a></li>
+<li><a href="https://www.youtube.com/watch?v=eF-E40pxxbI">Liv Boeree: Poker, Game Theory, AI, Simulation, Aliens &amp; Existential Risk | Lex Fridman Podcast #314</a></li>
+<li><a href="https://www.youtube.com/watch?v=DxREm3s1scA">Elon Musk: SpaceX, Mars, Tesla Autopilot, Self-Driving, Robotics, and AI | Lex Fridman Podcast #252</a></li>
+<li><a href="https://www.youtube.com/watch?v=PdE-waSx-d8">Stephen Wolfram: ChatGPT and the Nature of Truth, Reality &amp; Computation | Lex Fridman Podcast #376</a></li>
+<li><a href="https://www.youtube.com/watch?v=ugvHCXCOmm4">Dario Amodei: Anthropic CEO on Claude, AGI &amp; the Future of AI &amp; Humanity | Lex Fridman Podcast #452</a></li>
+<li><a href="https://www.youtube.com/watch?v=OHWnPOKh_S0">Marc Andreessen: Trump, Power, Tech, AI, Immigration &amp; Future of America | Lex Fridman Podcast #458</a></li>
+<li><a href="https://www.youtube.com/watch?v=_1f-o0nqpEI">DeepSeek, China, OpenAI, NVIDIA, xAI, TSMC, Stargate, and AI Megaclusters | Lex Fridman Podcast #459</a></li>
+<li><a href="https://www.youtube.com/watch?v=36_rM7wpN5A">Rana el Kaliouby: Emotion AI, Social Robots, and Self-Driving Cars | Lex Fridman Podcast #322</a></li>
+<li><a href="https://www.youtube.com/watch?v=HUkBz-cdB-k">Terence Tao: Hardest Problems in Mathematics, Physics &amp; the Future of AI | Lex Fridman Podcast #472</a></li>
+<li><a href="https://www.youtube.com/watch?v=-HzgcbRXUK8">Demis Hassabis: Future of AI, Simulating Reality, Physics and Video Games | Lex Fridman Podcast #475</a></li>
+<li><a href="https://www.youtube.com/watch?v=EV7WhVT270Q">State of AI in 2026: LLMs, Coding, Scaling Laws, China, Agents, GPUs, AGI | Lex Fridman Podcast #490</a></li>
+<li><a href="https://www.youtube.com/watch?v=Gi8LUnhP5yU">Max Tegmark: Life 3.0 | Lex Fridman Podcast #1</a></li>
+<li><a href="https://www.youtube.com/watch?v=YFjfBk8HI5o">OpenClaw: The Viral AI Agent that Broke the Internet - Peter Steinberger | Lex Fridman Podcast #491</a></li>
+<li><a href="https://www.youtube.com/watch?v=vif8NQcjVf0">Jensen Huang: NVIDIA - The $4 Trillion Company &amp; the AI Revolution | Lex Fridman Podcast #494</a></li>
+<li><a href="https://www.youtube.com/watch?v=NYFGCESmikA">DHH: Future of Programming, AI, Agentic Engineering, Vibe Coding &amp; Linux | Lex Fridman Podcast #501</a></li>
+<li><a href="https://www.youtube.com/watch?v=ZAzWPE9CItg">AI Crisis in Math: Navier-Stokes, Riemann Hypothesis &amp; Complexity Theory | Lex Fridman Podcast #503</a></li>
+<li><a href="https://www.youtube.com/watch?v=FGCP2F_7rQk">Inside Taiwan's Night Markets &amp; AI Revolution w/ Jensen Huang &amp; Lex Fridman</a></li>
+<li><a href="https://www.youtube.com/watch?v=69lmLakvDdE">Threat of Superintelligent AI and the Future of Human Civilization | Lex Fridman Podcast #506</a></li>
+</ul>
+</details>
+<details>
+<summary><span class="name">Peter H. Diamandis</span> <span class="count">(25 episodes)</span></summary>
+<ul>
+<li><a href="https://www.youtube.com/watch?v=21I_3VEs0iI">Aliens, AI Weapons, China &amp; Global Conflict: Palmer Luckey Sounds the Alarm | EP #169</a></li>
+<li><a href="https://www.youtube.com/watch?v=zJ9kejR4PeQ">America's Official AI Plan: Genesis Mission, Claude 4.5, Google vs. NVIDIA, &amp; ChatGPT Shopping</a></li>
+<li><a href="https://www.youtube.com/watch?v=WNaHRiRg5CA">New AGI Timeline, AI Could Automate 57% of US Jobs, and Claude Consciousness w/ Naveen, Salim &amp; AWG</a></li>
+<li><a href="https://www.youtube.com/watch?v=zGD5mv-XKU0">China's Rise, GPT-5.2, Anthropic IPO &amp; the Battle for AI Trust w/ Emad, Salim, Dave &amp; AWG | EP #214</a></li>
+<li><a href="https://www.youtube.com/watch?v=z6U-jqHzBqY">GPT 5.2 Release, Corporate Collapse in 2026, and 1.1M Job Loss | EP #215</a></li>
+<li><a href="https://www.youtube.com/watch?v=7GFKB0oKd9A">Which Industries Survive AI, The New AI Benchmarks, and the 2026 Recursive Learning Timeline | #218</a></li>
+<li><a href="https://www.youtube.com/watch?v=RSNuB9pj9P8">Elon Musk on AGI Timeline, US vs China, Job Markets, Clean Energy &amp; Humanoid Robots | 220</a></li>
+<li><a href="https://www.youtube.com/watch?v=2WTFuSeYJ6o">The 2026 Timeline: AGI Arrival, Safety Concerns, Robotaxi Fleets &amp; Hyperscaler Timelines | 221</a></li>
+<li><a href="https://www.youtube.com/watch?v=8iWSNwIRazc">The Singularity Countdown: AGI by 2029, Humans Merge with AI, Intelligence 1000x | Ray Kurzweil</a></li>
+<li><a href="https://www.youtube.com/watch?v=DTgrzlQtOd0">Claude Code Ends SaaS, the Gemini + Siri Partnership, and Math Finally Solves AI | #224</a></li>
+<li><a href="https://www.youtube.com/watch?v=C1GLT9_tag0">Ben Horowitz: xAI Executive Exodus, Apple's AI Crisis, The Pace of AI | EP #232</a></li>
+<li><a href="https://www.youtube.com/watch?v=X94eBT-VZnc">This $40M AI Company Is Using AI Tutors to Teach 2 Hours/Day | #233</a></li>
+<li><a href="https://www.youtube.com/watch?v=dmtvGKuRE64">Anthropic vs. The Pentagon, Claude Outpaces ChatGPT, and Consulting Gets Replaced | #234</a></li>
+<li><a href="https://www.youtube.com/watch?v=T8X6kp-pcKs">Amazon's $35B AGI Ultimatum to OpenAI &amp; Anthropic Drops AI Safety | EP #235</a></li>
+<li><a href="https://www.youtube.com/watch?v=N5KCm_55xeQ">Elon Musk: The Economy Will Be 10x the Size in 10 Years | #239</a></li>
+<li><a href="https://www.youtube.com/watch?v=uOGHXAfvK8w">NVIDIA's $1 Trillion Prediction, Anthropic Beats OpenAI, Tesla vs. TSMC &amp; The CS Job Collapse | 240</a></li>
+<li><a href="https://www.youtube.com/watch?v=5ak26W2YNRY">Elon Musk vs. Sam Altman, AI Job Loss, and OpenAI's $852B Valuation | EP #247</a></li>
+<li><a href="https://www.youtube.com/watch?v=AxzcWOxzkiw">Three Lab Warnings in Five Days, Researcher Flags "Gambling with Our Lives," and Labs Race</a></li>
+<li><a href="https://www.youtube.com/watch?v=DrV4WwNEAZE">Frontier Labs Want to Slow Down, OpenAI Delays Its 2026 IPO, Anthropic Flags 5 Bioweapon Cases</a></li>
+<li><a href="https://www.youtube.com/watch?v=wRY9XCrT0eg">Palmer Luckey: Autonomous Weapons Are Ancient and Why Anduril Won't Build Humanoids | EP #295</a></li>
+<li><a href="https://www.youtube.com/watch?v=mZh8IUuNnvs">Why AI Leaders Have Changed Their Minds About AI Safety, Elon on UHI, Anthropic's IPO</a></li>
+<li><a href="https://www.youtube.com/watch?v=kAwG9E1W_ME">Chamath: AGI Is Here, Anthropic's $100B Giveaway, Elon's SpaceX Shares for 72M Kids | EP #304</a></li>
+<li><a href="https://www.youtube.com/watch?v=yHMU5ql7O6o">AI's Stock Market Fallout, Google's Profit Problem, and Altman's "Hold My Beer" Moment | #307</a></li>
+<li><a href="https://www.youtube.com/watch?v=x09f_BuJsoY">Big Tech's $3T AI Bet, Claude Writes 90% of Anthropic's Code, AIs Editing AI Brains | EP #308</a></li>
+<li><a href="https://www.youtube.com/watch?v=HhUt9ioO5QU">Tesla-SpaceX Deal Dies, OpenAI Stalls at $50B, &amp; Dario: Pause AI Only If China Does | EP#320</a></li>
+</ul>
+</details>
+<details>
+<summary><span class="name">The Diary Of A CEO</span> <span class="count">(21 episodes)</span></summary>
+<ul>
+<li><a href="https://www.youtube.com/watch?v=BFU1OCkhBwo">AI Expert: Here Is What The World Looks Like In 2 Years! Tristan Harris</a></li>
+<li><a href="https://www.youtube.com/watch?v=giT0ytynSqg">Godfather of AI: They Keep Silencing Me But I'm Trying to Warn Them!</a></li>
+<li><a href="https://www.youtube.com/watch?v=CTxnLsYHWuI">CEO Of Microsoft AI: AI Is Becoming More Dangerous And Threatening! - Mustafa Suleyman</a></li>
+<li><a href="https://www.youtube.com/watch?v=P7Y-fynYsgE">An AI Expert Warning: 6 People Are (Quietly) Deciding Humanity's Future!</a></li>
+<li><a href="https://www.youtube.com/watch?v=2Zg--ouGl7c">Ex Google CEO: AI Can Create Deadly Viruses! If We See This, We Must Turn Off AI! - Eric Schmidt</a></li>
+<li><a href="https://www.youtube.com/watch?v=W4tqbEmplug">Simon Sinek: You're Being Lied To About AI's Real Purpose! We're Teaching Our Kids To Not Be Human!</a></li>
+<li><a href="https://www.youtube.com/watch?v=zQ1POHiR8m8">Godfather of AI: We Have 2 Years Before Everything Changes!</a></li>
+<li><a href="https://www.youtube.com/watch?v=I_w81rptxkc">Tony Robbins: "Honestly, No One Is Ready For What's Coming With AI."</a></li>
+<li><a href="https://www.youtube.com/watch?v=s52O1JH2tnU">Uber CEO: I Have To Be Honest, AI Will Replace 9.4 Million Jobs At Uber! - Dara Khosrowshahi</a></li>
+<li><a href="https://www.youtube.com/watch?v=fpETS6q1Hww">Daniel Priestley: AI Will Make Plumbers Earn More Than Lawyers! (2029 PREDICTION)</a></li>
+<li><a href="https://www.youtube.com/watch?v=Cn8HBj8QAbk">AI Whistleblower: We Are Being Gaslit By AI Companies, They're Hiding The Truth! - Karen Hao</a></li>
+<li><a href="https://www.youtube.com/watch?v=NdU6UdUKaYc">Scott Galloway: The Rich Are Quietly Preparing For The AI Collapse</a></li>
+<li><a href="https://www.youtube.com/watch?v=H-8NrKFQKhU">Kevin O'Leary vs Cenk Uygur: The Fiery AI Debate On Your Job And Your Money</a></li>
+<li><a href="https://www.youtube.com/watch?v=RwlgFC6S-OE">Ex-Google Officer: You Only Have 3 Years Left Before It Hits! - Mo Gawdat</a></li>
+<li><a href="https://www.youtube.com/watch?v=_g4l7YkDQwA">ChatGPT Whistleblower: They Offered Me $2m To Keep Quiet, No One Is Ready For What's Coming!</a></li>
+<li><a href="https://www.youtube.com/watch?v=Lf5oqGOCRCM">The Man Who Calls BS On AI: They're LYING About AI, 2027 Is When It All Breaks! | Ed Zitron</a></li>
+<li><a href="https://www.youtube.com/watch?v=OhOmLqR5nN4">AI Experts Debate: The AI Labs Are Lying To Everyone, Is There A 99% Chance Of Human Extinction?</a></li>
+<li><a href="https://www.youtube.com/watch?v=qDzg-xvkeXw">AI Whistleblower: "They Are Hiding What Is Really Happening" | Jeffrey Ladish</a></li>
+<li><a href="https://www.youtube.com/watch?v=4Unch--PmW0">Billionaire's WARNING: The AI Bubble Is A Massive Lie! | Steve Eisman</a></li>
+<li><a href="https://www.youtube.com/watch?v=RYn8d5hmKgw">He Turned Down $200 Million To Warn You: They Hid The 60-Page AI Report! | Nate Soares</a></li>
+<li><a href="https://www.youtube.com/watch?v=H09zz0PMOIQ">Are You Ready For The AI Financial Meltdown Coming In 2027?</a></li>
+</ul>
+</details>
+<details>
+<summary><span class="name">Google DeepMind</span> <span class="count">(8 episodes)</span></summary>
+<ul>
+<li><a href="https://www.youtube.com/watch?v=WXuK6gekU1Y">AlphaGo - The Movie | Full award-winning documentary</a></li>
+<li><a href="https://www.youtube.com/watch?v=d95J8yzvjbQ">The Thinking Game | Full documentary | Tribeca Film Festival official selection</a></li>
+<li><a href="https://www.youtube.com/watch?v=l3u_FAv33G0">The arrival of AGI | Shane Legg (co-founder of DeepMind)</a></li>
+<li><a href="https://www.youtube.com/watch?v=PqVbypvxDto">The future of intelligence | Demis Hassabis (Co-founder and CEO of DeepMind)</a></li>
+<li><a href="https://www.youtube.com/watch?v=FORdPIWOH5k">Is Gemini our path to AGI?</a></li>
+<li><a href="https://www.youtube.com/watch?v=K8rdrWQRd20">How AI is finding the hidden rules of the human brain</a></li>
+<li><a href="https://www.youtube.com/watch?v=XIuZWuY_MB0">AI, jobs and the future of the economy</a></li>
+<li><a href="https://www.youtube.com/watch?v=l3FJZzTTXl0">A look back at AI in 2026 with Hannah Fry</a></li>
+</ul>
+</details>
+<details>
+<summary><span class="name">World Science Festival</span> <span class="count">(8 episodes)</span></summary>
+<ul>
+<li><a href="https://www.youtube.com/watch?v=gZZan4JMwk4">AI and Quantum Computing: Glimpsing the Near Future | World Science Festival</a></li>
+<li><a href="https://www.youtube.com/watch?v=BS4y-_KMyF4">Artificial Utopia? The Future of Humanity in an AI World | World Science Festival</a></li>
+<li><a href="https://www.youtube.com/watch?v=iFYF_e1GSGI">The Uncomfortable Truth About AI "Reasoning" | World Science Festival</a></li>
+<li><a href="https://www.youtube.com/watch?v=PQYFRuZ5phs">AI Just Changed Mathematics Forever | World Science Festival</a></li>
+<li><a href="https://www.youtube.com/watch?v=NWNbAEivyvs">Are There Problems Beyond the Reach of AI | World Science Festival</a></li>
+<li><a href="https://www.youtube.com/watch?v=ljFZfYZLHj8">AI Closes In on the Riemann Hypothesis | World Science Festival</a></li>
+<li><a href="https://www.youtube.com/watch?v=VHsi0G2g4GY">AI Summits The Mount Everest Of Math | World Science Festival</a></li>
+<li><a href="https://www.youtube.com/watch?v=yANot0ZsjvQ">Is the Human Mind Ceding Center Stage? | World Science Festival</a></li>
+</ul>
+</details>
+<details>
+<summary><span class="name">Andrei Jikh</span> <span class="count">(7 episodes)</span></summary>
+<ul>
+<li><a href="https://www.youtube.com/watch?v=-cdJQ8UyVLA">The Al Bubble Is A Lot Worse Than You Think</a></li>
+<li><a href="https://www.youtube.com/watch?v=yhRjvX_t4hc">Your 401K Is Their Exit Strategy (SpaceX, Anthropic, OpenAI)</a></li>
+<li><a href="https://www.youtube.com/watch?v=dg9Ezg_RS6E">They're Buying Gold And Selling You AI</a></li>
+<li><a href="https://www.youtube.com/watch?v=siazPdsZHuI">China Is About To Pop The AI Bubble</a></li>
+<li><a href="https://www.youtube.com/watch?v=hy90LdpEUvQ">South Korea's AI Bubble Just Popped</a></li>
+<li><a href="https://www.youtube.com/watch?v=xSXNSt0m-go">Prepare For The Al Take Over</a></li>
+<li><a href="https://www.youtube.com/watch?v=a7eW1OU1v00">What If China Wins The AI Race?</a></li>
+</ul>
+</details>
+<details>
+<summary><span class="name">Hank Green</span> <span class="count">(7 episodes)</span></summary>
+<ul>
+<li><a href="https://www.youtube.com/watch?v=Q0TpWitfxPk">The State of the AI Industry is Freaking Me Out</a></li>
+<li><a href="https://www.youtube.com/watch?v=H_c6MWk7PQc">Why is Everyone So Wrong About AI Water Use??</a></li>
+<li><a href="https://www.youtube.com/watch?v=5CKuiuc5cJM">ChatGPT isn't Smart. It's something Much Weirder</a></li>
+<li><a href="https://www.youtube.com/watch?v=VZMFp-mEWoM">I'm Changing How I Manage My Money Because of AI</a></li>
+<li><a href="https://www.youtube.com/watch?v=V6pgZKVcKpw">You Actually Do Need to Understand Mythos</a></li>
+<li><a href="https://www.youtube.com/watch?v=AcjnLc4TH4M">The Riskiest Moment of the AI Bubble</a></li>
+<li><a href="https://www.youtube.com/watch?v=LvvG21CpaS4">AI is Proving Things No One Understands*</a></li>
+</ul>
+</details>
+<details>
+<summary><span class="name">Shawn Ryan Show</span> <span class="count">(7 episodes)</span></summary>
+<ul>
+<li><a href="https://www.youtube.com/watch?v=bwSycrvcwAs">Palmer Luckey - EagleEye: Inside the Military's AI Powered Superhuman Helmet | SRS #171</a></li>
+<li><a href="https://www.youtube.com/watch?v=_DZgdAUGXug">Charles Hoskinson - Cardano Founder on the Secret DARPA AI Project That Became Siri | SRS #215</a></li>
+<li><a href="https://www.youtube.com/watch?v=tar79r-h_4I">Sriram Krishnan - The Man Leading America's AI Race Against China | SRS #238</a></li>
+<li><a href="https://www.youtube.com/watch?v=qyT2OZpFDog">Trae Stephens – Anduril's AI Weapons, Palantir Myths, Antichrist and War with China | SRS #245</a></li>
+<li><a href="https://www.youtube.com/watch?v=nxzi-vP8vds">Nik Seetharaman - Former SpaceX's Head of Cybersecurity Critical Warning on AI Swarms | SRS #282</a></li>
+<li><a href="https://www.youtube.com/watch?v=qqlnDTeWLec">Shawn Ryan Unveils AI Drone-Killing Weapon at His Ranch</a></li>
+<li><a href="https://www.youtube.com/watch?v=iyv9u1iy-c8">Joe Lonsdale - Strait of Hormuz, China's Secret Move on Cuba and the AI Weapons Race | SRS #302</a></li>
+</ul>
+</details>
+<details>
+<summary><span class="name">The Ezra Klein Show</span> <span class="count">(7 episodes)</span></summary>
+<ul>
+<li><a href="https://www.youtube.com/watch?v=HjurAWAr_nY">Jensen Huang Thinks A.I. Alarmism Has Gone Too Far | The Ezra Klein Show</a></li>
+<li><a href="https://www.youtube.com/watch?v=A_156w0aYtU">Bill Gates: A.I. 'Makes Nuclear Weapons Look Like Nothing' | The Ezra Klein Show</a></li>
+<li><a href="https://www.youtube.com/watch?v=fjZ90V_JREk">Why Are We Sprinting Off the A.I. Cliff? | The Ezra Klein Show</a></li>
+<li><a href="https://www.youtube.com/watch?v=locKEKxG3os">The A.I.s Are Already Out of Control | The Ezra Klein Show</a></li>
+<li><a href="https://www.youtube.com/watch?v=JIMXEuT_ZAU">What This OpenAI Insider Saw That Made Him Quit | The Ezra Klein Show</a></li>
+<li><a href="https://www.youtube.com/watch?v=9GLdGc9OX-A">Is There an A.I. Bubble? A Debate. | The Ezra Klein Show</a></li>
+<li><a href="https://www.youtube.com/watch?v=OMiR-GxTrtM">Social Media Wanted Attention. A.I. Wants Our Attachment | The Ezra Klein Show</a></li>
+</ul>
+</details>
+<details>
+<summary><span class="name">All-In Podcast</span> <span class="count">(5 episodes)</span></summary>
+<ul>
+<li><a href="https://www.youtube.com/watch?v=qeZqZBRA-6Q">Elon Musk on DOGE, Optimus, Starlink Smartphones, Evolving with AI, Why the West is Imploding</a></li>
+<li><a href="https://www.youtube.com/watch?v=iwBOQeFPAwg">Elon Musk &amp; Gwynne Shotwell on AI Risks and Peer Review, Starship, Terafab, SpaceX/Tesla Merger</a></li>
+<li><a href="https://www.youtube.com/watch?v=S7CrlFLAmEA">Jensen Huang: The Doomer Hoax, Superintelligence is Here, and The Future of AI (ft. President Trump)</a></li>
+<li><a href="https://www.youtube.com/watch?v=hdcsTeCFE0I">Satya Nadella on the AI Doomer Slowdown, Microsoft's Master Plan &amp; Who Wins AI</a></li>
+<li><a href="https://www.youtube.com/watch?v=6czo-C3FU7I">AI Cyber Panic, Ken Griffin's Bubble Warning, The Fall of France?</a></li>
+</ul>
+</details>
+<details>
+<summary><span class="name">Hoog</span> <span class="count">(5 episodes)</span></summary>
+<ul>
+<li><a href="https://www.youtube.com/watch?v=ZhsWaYRjk0U">What did Amodei see?</a></li>
+<li><a href="https://www.youtube.com/watch?v=OO225IfoR3s">Hugging Face: Why AI Might Kill Us</a></li>
+<li><a href="https://www.youtube.com/watch?v=JDPbo7WOU4M">What did the Anthropic Whistleblower See?</a></li>
+<li><a href="https://www.youtube.com/watch?v=uJJckJQ4vTU">The Intelligence Paradox</a></li>
+<li><a href="https://www.youtube.com/watch?v=Sd7IWI02XQk">The First Anthropic Whistleblower</a></li>
+</ul>
+</details>
+<details>
+<summary><span class="name">60 Minutes</span> <span class="count">(4 episodes)</span></summary>
+<ul>
+<li><a href="https://www.youtube.com/watch?v=880TBXMuzmk">The AI revolution: Google's developers on the future of artificial intelligence | 60 Minutes</a></li>
+<li><a href="https://www.youtube.com/watch?v=aAPpQC-3EyE">Anthropic CEO warns that without guardrails, AI could be on dangerous path</a></li>
+<li><a href="https://www.youtube.com/watch?v=KpOcUrPdx-4">Artificial Intelligence in 2025 | 60 Minutes Full Episodes</a></li>
+<li><a href="https://www.youtube.com/watch?v=drOg1MMECHI">Extended Interview: Anthropic CEO Dario Amodei</a></li>
+</ul>
+</details>
+<details>
+<summary><span class="name">Casual Finance</span> <span class="count">(4 episodes)</span></summary>
+<ul>
+<li><a href="https://www.youtube.com/watch?v=2J2Fb1bBufA">The AI Bubble… We Need to Talk</a></li>
+<li><a href="https://www.youtube.com/watch?v=CxclJzssUoc">it's boring, but it's what bursts the ai bubble</a></li>
+<li><a href="https://www.youtube.com/watch?v=jAqT7bZdIbE">The Anthropic IPO Was Never About the Money</a></li>
+<li><a href="https://www.youtube.com/watch?v=03PcE1IwK9w">They're Sacrificing Everything for the AI Bubble</a></li>
+</ul>
+</details>
+<details>
+<summary><span class="name">The Tesla Space</span> <span class="count">(4 episodes)</span></summary>
+<ul>
+<li><a href="https://www.youtube.com/watch?v=IrBTFC3iXFs">Elon Musk Just Turned On The World's Most Powerful Supercomputer</a></li>
+<li><a href="https://www.youtube.com/watch?v=Tw696JVSxJQ">Inside Elon Musk's Colossus Supercomputer!</a></li>
+<li><a href="https://www.youtube.com/watch?v=y1eT1Qjg4Gg">We Are On The Brink of an AI War</a></li>
+<li><a href="https://www.youtube.com/watch?v=0fSUI_mzaxM">Why Elon Musk Is Building The World's BIGGEST Supercomputer</a></li>
+</ul>
+</details>
+<details>
+<summary><span class="name">Triggernometry</span> <span class="count">(4 episodes)</span></summary>
+<ul>
+<li><a href="https://www.youtube.com/watch?v=-dk5r3fxg-g">AI CEO: People Have No Idea What's Coming! - Eoghan McCabe</a></li>
+<li><a href="https://www.youtube.com/watch?v=3I60uZEqXr0">The AI Expert Who Thinks We've Already Lost — Dr Roman Yampolskiy</a></li>
+<li><a href="https://www.youtube.com/watch?v=2CuYchXJwEA">People Have No Idea What Is About To Happen - Dwarkesh Patel</a></li>
+<li><a href="https://www.youtube.com/watch?v=hkdcESS5uMw">Big Short Investor: Is the AI Bubble About to Burst? - Steve Eisman</a></li>
+</ul>
+</details>
+<details>
+<summary><span class="name">Yuval Noah Harari</span> <span class="count">(4 episodes)</span></summary>
+<ul>
+<li><a href="https://www.youtube.com/watch?v=_V_ed5fuexA">The next 50 years: humanity, AI, power | Yuval Noah Harari</a></li>
+<li><a href="https://www.youtube.com/watch?v=fUlMxqntE74">AI is hacking the code of civilization | Yuval Noah Harari</a></li>
+<li><a href="https://www.youtube.com/watch?v=kziBrxxE0U0">AI will create digital vassal states | Yuval Noah Harari</a></li>
+<li><a href="https://www.youtube.com/watch?v=H43e72-2aAs">AI, Consciousness and the Future of Humanity | Mustafa Suleyman &amp; Yuval Noah Harari</a></li>
+</ul>
+</details>
+<details>
+<summary><span class="name">Others</span> <span class="count">(154 episodes from 118 channels)</span></summary>
+<ul>
+<li>3Blue1Brown: <a href="https://www.youtube.com/watch?v=LPZh9BOjkQs">Large Language Models explained briefly</a></li>
+<li>3Blue1Brown: <a href="https://www.youtube.com/watch?v=zqzk43bSdDI">We've been asking: "What if AI solved the Riemann Hypothesis?"</a></li>
+<li>3Blue1Brown: <a href="https://www.youtube.com/watch?v=aircAruvnKk">But what is a neural network? | Deep learning chapter 1</a></li>
+<li>a16z: <a href="https://www.youtube.com/watch?v=xRh2sVcNXQ8">Marc Andreessen's 2026 Outlook: AI Timelines, US vs. China, and The Price of AI</a></li>
+<li>AI Explained: <a href="https://www.youtube.com/watch?v=R9momwXV9w4">Opus 5.5: How Close Are We to Automated AI Research?</a></li>
+<li>AI Frontier: <a href="https://www.youtube.com/watch?v=5zYnQTP9V7o">Ex-OpenAI Co-founder Warns: "You Have NO IDEA What's Coming!"</a></li>
+<li>AI In Context: <a href="https://www.youtube.com/watch?v=5KVDDfAkRgc">We're Not Ready for Superintelligence</a></li>
+<li>AI In Context: <a href="https://www.youtube.com/watch?v=r_9wkavYt4Y">Elon Musk's 'MechaHitler' incident was insane</a></li>
+<li>AI News &amp; Strategy Daily | Nate B Jones: <a href="https://www.youtube.com/watch?v=8jKAT8GNDE0">Google's New AI Is Smarter Than Everyone's But It Costs HALF as Much. Here's Why They Don't Care.</a></li>
+<li>AI Revolution: <a href="https://www.youtube.com/watch?v=vhMfIY3t5-E">OpenAI Agents Just Invent Their Own Language (Beats Human Language)</a></li>
+<li>AI Upload: <a href="https://www.youtube.com/watch?v=79-bApI3GIU">Ex-OpenAI Scientist WARNS: "You Have No Idea What's Coming"</a></li>
+<li>Alex - a1crew: <a href="https://www.youtube.com/watch?v=cazommw4e8Y">Anthropic Didn't Break Encryption. It Broke Something Worse.</a></li>
+<li>Alex Kantrowitz: <a href="https://www.youtube.com/watch?v=2P27Ef-LLuQ">Sam Altman: How OpenAI Wins, ChatGPT's Future, AI Buildout Logic, IPO in 2026?</a></li>
+<li>Alex Kantrowitz: <a href="https://www.youtube.com/watch?v=bgBfobN2A7A">Google DeepMind CEO Demis Hassabis: AI's Next Breakthroughs, AGI Timeline, Google's AI Glasses Bet</a></li>
+<li>Alex O'Connor: <a href="https://www.youtube.com/watch?v=MoIpDVF79x8">AI Safety Expert: Will AI Destroy Humanity?</a></li>
+<li>Alex O'Connor: <a href="https://www.youtube.com/watch?v=B_HDkqZtGOE">Nobody Will Survive Superintelligence - AI Expert</a></li>
+<li>Alliance for Responsible Citizenship: <a href="https://www.youtube.com/watch?v=aBUniZHgCnE">Anthropic's Chloe Lubinski explains how AI works (in 14 minutes)</a></li>
+<li>Andrej Karpathy: <a href="https://www.youtube.com/watch?v=7xTGNNLPyMI">Deep Dive into LLMs like ChatGPT</a></li>
+<li>Andrej Karpathy: <a href="https://www.youtube.com/watch?v=VMj-3S1tku0">The spelled-out intro to neural networks and backpropagation: building micrograd</a></li>
+<li>Anon: <a href="https://www.youtube.com/watch?v=vm9CwlBI8uA">Sam Harris on Artificial Intelligence</a></li>
+<li>APOCRYPHAL: <a href="https://www.youtube.com/watch?v=PRdcZSuCpNo">7 Days of Artificial Intelligence</a></li>
+<li>Automation with Wilt | Software &amp; AI: <a href="https://www.youtube.com/watch?v=Teo0I9upE58">Ilya Sutskever - AI Will take over everything we do one day - Uni of Toronto Speech</a></li>
+<li>Axios: <a href="https://www.youtube.com/watch?v=tDSDR7QILLg">Demis Hassabis on the AI Race: The West Leads China by "Months, Not Years"</a></li>
+<li>Axios: <a href="https://www.youtube.com/watch?v=NKPvU0Xj5ss">Trump's Treasury chief on prices, AI and Iran | The Axios Show</a></li>
+<li>Big Think Clips: <a href="https://www.youtube.com/watch?v=svl_1upFpQo">The paradox at the heart of AI and science | Terence Tao</a></li>
+<li>Black Hat: <a href="https://www.youtube.com/watch?v=87DyyMV0kCY">Black Hat USA 2026 | The 'Breaking' News: The OpenAI–Hugging Face Incident</a></li>
+<li>Bloomberg Live: <a href="https://www.youtube.com/watch?v=BbIaYFHxW3Y">Hassabis on an AI Shift Bigger Than Industrial Age</a></li>
+<li>Bloomberg Originals: <a href="https://www.youtube.com/watch?v=8KOYyfZbPzo">How the Electrical Grid Is Being Rebuilt for AI | Bloomberg Primer</a></li>
+<li>Bloomberg Originals: <a href="https://www.youtube.com/watch?v=v1wZwxY3CMg">Inside Anthropic, the $965 Billion AI Juggernaut | The Circuit</a></li>
+<li>Bloomberg Originals: <a href="https://www.youtube.com/watch?v=cNI4N3-FcEI">How Data Centers in Space Could Change AI</a></li>
+<li>Brighter with Herbert: <a href="https://www.youtube.com/watch?v=MtYsUdfZPMA">xAl's Mind Blowing Grok 4 Demo w/ Elon Musk (FULL REPLAY)</a></li>
+<li>BTR TRLR: <a href="https://www.youtube.com/watch?v=tplVU_XMTco">Joe Rogan Reacts to AI Keanu Reeves Fight — Hollywood Isn't Ready | JRE #2457</a></li>
+<li>Cappy Army: <a href="https://www.youtube.com/watch?v=PH_36dvQSdc">The U.S Military's New AI is a Freak</a></li>
+<li>CBS News: <a href="https://www.youtube.com/watch?v=8ox3tcrUpAc">Extended interview: Trump AI adviser David Sacks on tech leaders' AI fears</a></li>
+<li>CBS Sunday Morning: <a href="https://www.youtube.com/watch?v=hQR_VJF6ukk">Extended interview: Dario Amodei</a></li>
+<li>Chamath Palihapitiya: <a href="https://www.youtube.com/watch?v=iI9uVDF0R4s">How I'm Preparing For The Ai Revolution</a></li>
+<li>Chris Williamson: <a href="https://www.youtube.com/watch?v=NufB1LL_rCU">AI Insider: "They're Building Bunkers for a Reason" - Tristan Harris</a></li>
+<li>Chris Williamson: <a href="https://www.youtube.com/watch?v=lxDNHLgWInU">Something Insane is Happening at ElevenLabs</a></li>
+<li>CK Media: <a href="https://www.youtube.com/watch?v=b08udI6MSR8">Billionaires on Artificial Intelligence, AI (Elon Musk, Bill Gates, Jack Ma)</a></li>
+<li>Cleo Abram: <a href="https://www.youtube.com/watch?v=C0gErQtnNFE">The Hardest Problem AI Ever Solved, with Google DeepMind CEO</a></li>
+<li>CNN: <a href="https://www.youtube.com/watch?v=htBaVVh_k90">'Terrifying warning sign': Anthropic delays AI model over security concerns</a></li>
+<li>Code Bullet: <a href="https://www.youtube.com/watch?v=tjQIO1rqTBE">I Created a PERFECT SNAKE A.I.</a></li>
+<li>ColdFusion: <a href="https://www.youtube.com/watch?v=TnUYcTuZJpM">Google's Deep Mind Explained! - Self Learning A.I.</a></li>
+<li>Cool Worlds: <a href="https://www.youtube.com/watch?v=HBpFIYRjuuM">AI Has Poisoned Everything</a></li>
+<li>CUPS - Cambridge University Physics Society: <a href="https://www.youtube.com/watch?v=JVuSYB9iqwo">Are we Creating Alien Beings? - Geoffrey Hinton</a></li>
+<li>David The Optimist: <a href="https://www.youtube.com/watch?v=Z47MEtn4O8E">Morpheus, Neo, and Keanu Reeves on Artificial Intelligence</a></li>
+<li>Decoder with Nilay Patel: <a href="https://www.youtube.com/watch?v=A0kTUP7fWtk">Bill Gates says to prepare for 20 years of tumultuous AI disruption</a></li>
+<li>Diario AS: <a href="https://www.youtube.com/watch?v=5PIbIk7I4QQ">Elon Musk UNLEASHES his AI VISION at the G20: the FUTURE is CLOSER than YOU THINK</a></li>
+<li>DRM News: <a href="https://www.youtube.com/watch?v=QxCpNpOV4Jo">FULL DISCUSSION: Yuval Noah Harari Warns AI Will Take Over Language, Law, and Power at WEF | AI1G</a></li>
+<li>DRM News: <a href="https://www.youtube.com/watch?v=H1FWb3WouLY">FULL: Palantir CEO Alex Karp Warns AI Will Redefine Power, War, and Economies at WEF | AI1G</a></li>
+<li>DW Documentary: <a href="https://www.youtube.com/watch?v=2I4qMBiK6hg">AI out of control? - Why Artificial Intelligence experts are sounding the alarm | DW Documentary</a></li>
+<li>DWS News: <a href="https://www.youtube.com/watch?v=9Zz2KrBDXUo">FULL: Demis Hassabis, Dario Amodei Debate What Comes After AGI at World Economic Forum | AI1G</a></li>
+<li>Effective Altruism: <a href="https://www.youtube.com/watch?v=JA4vW4oQavk">Musings on AI | Panel | EA Global: San Francisco 2017</a></li>
+<li>Elvis | The SEO &amp; AI Guy: <a href="https://www.youtube.com/watch?v=h8D6rPWJsaw">Trump Musk Bromance OVER? OpenAI Goes For Profit w/ HUGE Funding Round | Vacuum Spies | AI News ep 2</a></li>
+<li>Ema Roloff: <a href="https://www.youtube.com/watch?v=ywVmK48joBs">Anthropic Says We're Losing Control of AI</a></li>
+<li>Explorers AI: <a href="https://www.youtube.com/watch?v=krJC-fZ1Hq0">Fireside Chat with Ilya Sutskever and Jensen Huang: AI Today and Vision of the Future.</a></li>
+<li>Fireship: <a href="https://www.youtube.com/watch?v=aspmNhKAFMc">OpenAI's biggest math breakthrough is getting ugly...</a></li>
+<li>Fireship: <a href="https://www.youtube.com/watch?v=aB5LGrHISqY">I spent 3 days at MIT... the robot hype is worse than you think</a></li>
+<li>Fireship: <a href="https://www.youtube.com/watch?v=7r4ikZHm9AI">Anthropic researchers are quitting... and now we know why</a></li>
+<li>Fortune Magazine: <a href="https://www.youtube.com/watch?v=BhfTQXMtoZw">Can Google's New AI Solve Everything? | Titans and Disruptors</a></li>
+<li>IBM Technology: <a href="https://www.youtube.com/watch?v=qYNweeDHiyU">AI, Machine Learning, Deep Learning and Generative AI Explained</a></li>
+<li>Inside the Silicon Mind with Firas Sozan: <a href="https://www.youtube.com/watch?v=32royS7lv8E">Ex-SpaceX Engineer: You're Not Ready For The Next Phase of AI</a></li>
+<li>Interesting Times: <a href="https://www.youtube.com/watch?v=N5JDzS9MQYI">Anthropic's Dario Amodei: 'We Don't Know if the Models Are Conscious' | Interesting Times</a></li>
+<li>Interesting Times: <a href="https://www.youtube.com/watch?v=b-jsSfh0a9M">Tyler Cowen and Dwarkesh Patel Predict the Future | Interesting Times</a></li>
+<li>Interesting Times: <a href="https://www.youtube.com/watch?v=gybAYcJi4fs">Mapping the A.I. Future: 7 Essential Conversations | Interesting Times</a></li>
+<li>Jane Street: <a href="https://www.youtube.com/watch?v=IlgvRtTwaUs">Is the AI Singularity Coming? | Jane Street AI Panel</a></li>
+<li>Joe Lonsdale: <a href="https://www.youtube.com/watch?v=6D1wC95htTM">Anthropic Researchers: How AI Will Create A Radically Better 2030s</a></li>
+<li>Jon Hernández: <a href="https://www.youtube.com/watch?v=6wc3OuLUiOk">The future with AI will be very different from what we're being sold - Stephen Wolfram</a></li>
+<li>Jon Hernández: <a href="https://www.youtube.com/watch?v=X8_CUg8pMuI">Google DeepMind's Vice President Warns: We're Not Prepared for What's Coming</a></li>
+<li>Katie Miller Pod: <a href="https://www.youtube.com/watch?v=bz5Hjk40FD4">Elon Musk on DOGE, AI, &amp; Are we in a Simulation? | KMP Ep.18</a></li>
+<li>Kurzgesagt – In a Nutshell: <a href="https://www.youtube.com/watch?v=ujkD4SxPKOI">AI Just Crossed the Terrifying Line - Now What?</a></li>
+<li>Lex Clips: <a href="https://www.youtube.com/watch?v=dGqhTpsu_5Y">Advice for beginners in AI: How to learn and what to build | Lex Fridman Podcast</a></li>
+<li>Lex Clips: <a href="https://www.youtube.com/watch?v=_Hd7iIltxgI">Future of AI: What happens in 2027 and 2028? | Daniel Kokotajlo and Lex Fridman</a></li>
+<li>Mark Tilbury: <a href="https://www.youtube.com/watch?v=O8t50OxsfB8">I'm Changing How I Invest My Money Because of AI</a></li>
+<li>Mark Tilbury Economics: <a href="https://www.youtube.com/watch?v=741nZL852HQ">The Riskiest Moment of the AI Bubble</a></li>
+<li>Matthew Berman: <a href="https://www.youtube.com/watch?v=3gXLmy7DK_4">Sam Altman: RSI, AI Consciousness, OpenAI's New Hardware, Compute, and more!</a></li>
+<li>Matthew Berman: <a href="https://www.youtube.com/watch?v=ykamGE8Eghg">Anthropic Is WAY Further Ahead Than We Thought</a></li>
+<li>McGovern Institute: <a href="https://www.youtube.com/watch?v=G7MF3xXwti8">Demis Hassabis in Conversation with MIT President Sally Kornbluth (December, 2026)</a></li>
+<li>Michael Lydick: <a href="https://www.youtube.com/watch?v=TUqScwjnO_k">I'm an Engineer. This ChatGPT Test Scared Me.</a></li>
+<li>MTS: <a href="https://www.youtube.com/watch?v=0HUjp_xjDfc">Anthropic Will Reach Full RSI by August 2027 | Rayan Krishnan</a></li>
+<li>NEJM Group: <a href="https://www.youtube.com/watch?v=7q8Uw3rmXyE">What Is AlphaFold? | NEJM</a></li>
+<li>Neural Nutshell: <a href="https://www.youtube.com/watch?v=xT3Pmw4f-Y8">AI Expert: They're Building Bunkers For A Reason - Tristan Harris</a></li>
+<li>Neural Nutshell: <a href="https://www.youtube.com/watch?v=4P4fZJM1bfg">DeepMind CEO: The World Is Not Ready for What's Coming</a></li>
+<li>New Money: <a href="https://www.youtube.com/watch?v=Zw0I7kb6zg4">'Big Short' Investor Explains How the AI Bubble Will Burst</a></li>
+<li>New Scientist: <a href="https://www.youtube.com/watch?v=iitq4Zrphdk">AI Isn't as Powerful as We Think | Hannah Fry</a></li>
+<li>Nikhil Kamath: <a href="https://www.youtube.com/watch?v=68ylaeBbdsg">The AI Tsunami is Here &amp; Society Isn't Ready | Dario Amodei x Nikhil Kamath | People by WTF</a></li>
+<li>Novara Media: <a href="https://www.youtube.com/watch?v=J9WpNdQYYoo">MIT Physicist EXPOSES Anthropic's Plan For Total Domination</a></li>
+<li>NVIDIA: <a href="https://www.youtube.com/watch?v=wX9ybkEYDc0">DGX Spark Arrives at SpaceX: Jensen Huang and Elon Musk Launch AI Future</a></li>
+<li>OpenAI: <a href="https://www.youtube.com/watch?v=fHEIw5CcN5U">The dots demo, take two | OpenAI DevDay 2026</a></li>
+<li>Over The Horizon: <a href="https://www.youtube.com/watch?v=AllsCQZu4IU">🚨 ELON: STARSHIP WILL LAUNCH HUNDREDS OF GW OF AI</a></li>
+<li>Patrick Boyle: <a href="https://www.youtube.com/watch?v=wTiYaWFP59Q">How Much Would an AI Crash Destroy?</a></li>
+<li>Paul J Lipsky: <a href="https://www.youtube.com/watch?v=d1VnNaWl7jE">Insane AI News Week: GPT-6 Astra, Fable 5.1, Gemini 3.8, NotebookLM Usage Limits....</a></li>
+<li>PBD Podcast: <a href="https://www.youtube.com/watch?v=5QwpHRu51fw">AI Expert's Chilling Warning About Super-intelligence - 99.9999% Chance Human Extinction</a></li>
+<li>PBS Space Time: <a href="https://www.youtube.com/watch?v=wCRzZ0ccP_0">AI Is Breaking Math. Will It Solve Physics Next?</a></li>
+<li>Physics by Oimeow: <a href="https://www.youtube.com/watch?v=9XYt-_GdPIU">The controversy around OpenAI "solving" a $1m math problem (Navier-Stokes)</a></li>
+<li>PowerfulJRE: <a href="https://www.youtube.com/watch?v=3hptKYix4X8">Joe Rogan Experience #2422 - Jensen Huang</a></li>
+<li>PowerfulJRE: <a href="https://www.youtube.com/watch?v=hSQ1iVqEZO4">Joe Rogan Experience #2551 - Daniel Kokotajlo</a></li>
+<li>Predictive History: <a href="https://www.youtube.com/watch?v=8nsxuB3Vsts">Game Theory #24: The AI Apocalypse</a></li>
+<li>Predictive History: <a href="https://www.youtube.com/watch?v=RG1clZlrfOo">Game Theory #26: The Holy Empire of AI</a></li>
+<li>Rich Roll: <a href="https://www.youtube.com/watch?v=_jl64f-821o">Our AI Future Is WAY WORSE Than You Think | Yuval Noah Harari</a></li>
+<li>Riley Brown: <a href="https://www.youtube.com/watch?v=Ju41cQSe7hY">I Spent 100 Hours Using GPT-6 Astra (This Feels Like AGI)</a></li>
+<li>Sabine Hossenfelder: <a href="https://www.youtube.com/watch?v=JvgaZ_myFE4">AI is changing the World Of Theoretical Physics, Fast.</a></li>
+<li>Sam Harris: <a href="https://www.youtube.com/watch?v=DRbZyuY8EN8">Is AI Already Conscious? (FULL EPISODE)</a></li>
+<li>Sam Harris: <a href="https://www.youtube.com/watch?v=wdnVeYx_fOA">Coin Toss for the Future: A Conversation with Ryan Greenblatt UNLOCKED (Ep. 494)</a></li>
+<li>Sam Harris: <a href="https://www.youtube.com/watch?v=90irsXaKxZA">Escaping an Anti-Human Future: A Conversation with Tristan Harris (Ep. 469) FULL EPISODE</a></li>
+<li>Sean Kim: <a href="https://www.youtube.com/watch?v=3DuhFVHZFks">I Run the World's Oldest AI Safety Lab... There's a "High Double-Digit" Chance AI Kills Us</a></li>
+<li>Senator Bernie Sanders: <a href="https://www.youtube.com/watch?v=h3AtWdeu_G0">Bernie vs. Claude</a></li>
+<li>Sky News: <a href="https://www.youtube.com/watch?v=4JYEDaWYfY0">'Get some sleep': Anthropic co-founder on what's coming next in AI</a></li>
+<li>Solving The Money Problem: <a href="https://www.youtube.com/watch?v=0pBPEN1FcFU">Elon Reveals xAI &amp; SpaceX Masterplan (Full speech from today)</a></li>
+<li>Sources Podcast: <a href="https://www.youtube.com/watch?v=VeizK1M7V7E">Sam Altman on Astra, AGI, and the future of OpenAI</a></li>
+<li>Species | Documenting AGI: <a href="https://www.youtube.com/watch?v=k_onqn68GHY">AI 2027: A Realistic Scenario of AI Takeover</a></li>
+<li>Species | Documenting AGI: <a href="https://www.youtube.com/watch?v=FLcrvMfHUJM">MIT Explains the 12 Possible Endings for AI</a></li>
+<li>Species | Documenting AGI: <a href="https://www.youtube.com/watch?v=Gw_hnD7m00M">It Begins: What You'd Actually See During an AI Takeover</a></li>
+<li>StarTalk: <a href="https://www.youtube.com/watch?v=s7KhLuc3Mck">Did AI Solve One of Math's Hardest Problems?</a></li>
+<li>Tboxerxx1: <a href="https://www.youtube.com/watch?v=PW3_toBwjgw">RAY KURZWEIL (May 22, 2018) - Joe Rogan &amp; CLONED MONKEYS, You are your neurons</a></li>
+<li>TechButMakeItReal: <a href="https://www.youtube.com/watch?v=GhJK46g-G_s">Inside AI's Circular Economy: Geopolitical Loopholes, Hidden Debt, and Financial Engineering</a></li>
+<li>Technomics: <a href="https://www.youtube.com/watch?v=jS8L3ftX3ks">Oxford Explains What Happens After The Technological Singularity</a></li>
+<li>TED: <a href="https://www.youtube.com/watch?v=5MWT_doo68k">OpenAI's Sam Altman Talks ChatGPT, AI Agents and Superintelligence — Live at TED2025</a></li>
+<li>TED: <a href="https://www.youtube.com/watch?v=ooMXEwl7N8Y">The AI Arsenal That Could Stop World War III | Palmer Luckey | TED</a></li>
+<li>TED: <a href="https://www.youtube.com/watch?v=L8HdlknRkA4">The "Godfather of AI" on the Risks That Worry Him Most | Geoffrey Hinton | TED</a></li>
+<li>Tetragrammaton with Rick Rubin: <a href="https://www.youtube.com/watch?v=YwOlEuf9NDY">Rick Rubin &amp; Dwarkesh Patel Ask Are We Prepared for What Comes Next?</a></li>
+<li>The Artificial Intelligence Channel: <a href="https://www.youtube.com/watch?v=pn_2LIdxxRA">Elon Musk Plans to Beat Artificial Intelligence by Merging With it - Neuralink</a></li>
+<li>The Artificial Intelligence Channel: <a href="https://www.youtube.com/watch?v=YvEIEXE_NL0">Prof. Brian Cox - Machine Learning &amp; Artificial Intelligence - Royal Society</a></li>
+<li>The Artificial Intelligence Channel: <a href="https://www.youtube.com/watch?v=ImrBfVK10AY">Prof. Max Tegmark - Life 3.0: Being Human in the Age of Artificial Intelligence</a></li>
+<li>The Builders with Walter Isaacson: <a href="https://www.youtube.com/watch?v=AQnwQHMnCrE">Elon Musk: The End of Work, the Death of Money, and a World Run by AI</a></li>
+<li>The Builders with Walter Isaacson: <a href="https://www.youtube.com/watch?v=1OdoSzfUkec">Dario &amp; Daniela Amodei: The Rise of Superintelligent AI, the End of Human Control &amp; Humanity's Fate</a></li>
+<li>The Builders with Walter Isaacson: <a href="https://www.youtube.com/watch?v=aeIY7Q0iebw">Mustafa Suleyman: The End of Human Jobs, the Rise of AI, and the Future of Humanity</a></li>
+<li>The Diary Of A CEO Clips: <a href="https://www.youtube.com/watch?v=5KmopXwjXik">Godfather of AI WARNS: "You Have No Idea What's Coming"</a></li>
+<li>The Economist: <a href="https://www.youtube.com/watch?v=AMhMZsPBm-g">The full Bill Gates interview: the AI risks no government is ready for | The Economist</a></li>
+<li>The Iced Coffee Hour: <a href="https://www.youtube.com/watch?v=APvLb-pIPwI">The AI Super-Cycle Has Begun — You Have 1 Year To Get UNFATHOMABLY RICH! | Chris Camillo</a></li>
+<li>The Indian Express: <a href="https://www.youtube.com/watch?v=gw1Ga__EetE">Trump Declares AI War: 'It's America vs China… And We're Winning'</a></li>
+<li>The Rest Is Science: <a href="https://www.youtube.com/watch?v=xuHOralyJao">Mathematicians Are The Canary Down The AI Coal Mine</a></li>
+<li>The Rest Is Science: <a href="https://www.youtube.com/watch?v=kXMGtFHSnDQ">Riemann Is Proven. What Does That Mean For Math And The Rest Of Us?</a></li>
+<li>The Roman Forum with Roman Yampolskiy: <a href="https://www.youtube.com/watch?v=m880aJt5sNM">Superintelligence Author: We May Already Have AGI | Nick Bostrom</a></li>
+<li>The Roman Forum with Roman Yampolskiy: <a href="https://www.youtube.com/watch?v=JY85W9WRSck">Stephen Wolfram Just Revealed That AI Might Have "FEELINGS", and Could Experience Pain</a></li>
+<li>The Royal Institution: <a href="https://www.youtube.com/watch?v=8FHBh_OmdsM">Artificial Intelligence, the History and Future - with Chris Bishop</a></li>
+<li>The Royal Institution: <a href="https://www.youtube.com/watch?v=IkdziSLYzHw">Will AI outsmart human intelligence? - with 'Godfather of AI' Geoffrey Hinton</a></li>
+<li>The Wall Street Journal: <a href="https://www.youtube.com/watch?v=K7F6ohcBJus">Watch: Anthropic CEO Dario Amodei From World Economic Forum | WSJ</a></li>
+<li>TheAIGRID: <a href="https://www.youtube.com/watch?v=ZRuIEB1x4u4">Ilya Sutskever's New AI Superintelligence Is About to Change A..I Forever?</a></li>
+<li>Thoughty2: <a href="https://www.youtube.com/watch?v=R_5sAburz5Q">Why AI Is The Most Dangerous Thing You Can Imagine Right Now</a></li>
+<li>Tim Pool Show: <a href="https://www.youtube.com/watch?v=JtqP8AufO64">The Singularity is Here with Elon Musk</a></li>
+<li>TIME: <a href="https://www.youtube.com/watch?v=owfR2IAV-dk">Dario Amodei Is TIME's 2026 Person of the Year</a></li>
+<li>Tom Bilyeu: <a href="https://www.youtube.com/watch?v=SNNRhxNqW-Q">The New AGI breakthrough Is Far Crazier Than People Realize</a></li>
+<li>Tom Nash: <a href="https://www.youtube.com/watch?v=evDrdrTjwOk">Amazon Stock: The Big Winner of AI (Completely Misunderstood in 2026)</a></li>
+<li>Tom Nash: <a href="https://www.youtube.com/watch?v=IGp6GKXkqeA">🚨These AI Stocks Will Print Millionaires (You are investing in AI wrong)</a></li>
+<li>Tucker Carlson: <a href="https://www.youtube.com/watch?v=LaH2QalhJLI">Tucker and Bret Weinstein Debate Evolution, God's Existence, Israel, and Will AI Gain Consciousness?</a></li>
+<li>Tucker Carlson: <a href="https://www.youtube.com/watch?v=5KmpT-BoVf4">Sam Altman on God, Elon Musk and the Mysterious Death of His Former Employee</a></li>
+<li>Veritasium: <a href="https://www.youtube.com/watch?v=P_fHJIYENdI">AlphaFold - The Most Useful Thing AI Has Ever Done</a></li>
+<li>World Economic Forum: <a href="https://www.youtube.com/watch?v=mmKAnHz36v0">The Day After AGI</a></li>
+<li>WORLDEF: <a href="https://www.youtube.com/watch?v=ppy_toLPeqQ">Jeff Bezos: AI investments are an industry bubble | #ecommerce #jeffbezos</a></li>
+<li>wwwMOXNEWScom: <a href="https://www.youtube.com/watch?v=T6EtD6FFMIc">Elon Musk Says Humans Should Be Very VERY Concerned About Artificial Intelligence!</a></li>
+<li>Y Combinator: <a href="https://www.youtube.com/watch?v=cFIlta1GkiE">Elon Musk: Digital Superintelligence, Multiplanetary Life, How to Be Useful</a></li>
+<li>Yosh: <a href="https://www.youtube.com/watch?v=Dw3BZ6O_8LY">Training an unbeatable AI in Trackmania</a></li>
+<li>YouTube Movies: <a href="https://www.youtube.com/watch?v=lAjr9NEm-Pk">The AI Doc: Or How I Became an Apocaloptimist</a></li>
+</ul>
+</details>
+</div>
+</section>
+<section class="sources">
+<h2>Sources</h2>
+<h3>Reports and data</h3>
+<p>Caltech Magazine. "<a href="https://magazine.caltech.edu/post/speed-of-thought-meister-zheng">The Remarkably Slow Speed of Thought</a>."</p>
+<p>Salk Institute. "<a href="https://www.salk.edu/news-release/we-live-in-the-past-salk-scientists-discover/">We Live In The Past, Salk Scientists Discover</a>." News release, March 16, 2000.</p>
+<p>Epoch AI. "<a href="https://epoch.ai/data/ai-data-centers/directory/colossus-2">Colossus 2</a>." AI data centers directory, updated November 27, 2026.</p>
+<p>International Energy Agency. "<a href="https://www.iea.org/reports/energy-and-ai/executive-summary">Energy and AI</a>." Executive summary, 2025.</p>
+<p>Pew Research Center. "<a href="https://www.pewresearch.org/short-reads/2026/04/13/most-new-data-centers-in-the-us-are-coming-to-rural-areas/">Most new data centers in the U.S. are coming to rural areas</a>." April 13, 2026.</p>
+<p>Suzana Herculano-Houzel and others. "<a href="https://www.frontiersin.org/journals/neuroanatomy/articles/10.3389/fnana.2014.00046/full">The elephant brain in numbers</a>." Frontiers in Neuroanatomy, June 12, 2014.</p>
+<p>Royal Swedish Academy of Sciences. "<a href="https://www.nobelprize.org/prizes/chemistry/2024/press-release/">The Nobel Prize in Chemistry 2024</a>." Press release, October 9, 2024.</p>
+<p>Michael Rubinstein, University of Waterloo. "<a href="https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/">Alpöge/Claude proof of the Generalized Riemann Hypothesis</a>." November 2026.</p>
+<p>Lean FRO. "<a href="https://lean-lang.org/">Lean Programming Language</a>." The official site of Lean, the proof-checking program.</p>
+<p>Lean FRO and Mathlib Initiative. "<a href="https://leanprover-community.github.io/blog/posts/riemann-hypothesis/">Lean verification of the Riemann Hypothesis</a>." Lean community blog, November 21, 2026.</p>
+<p>Andrew Sutherland, MIT. "<a href="https://math.mit.edu/~drew/grh/">RH Lean proof: verification files</a>." Updated November 27, 2026.</p>
+<p>OpenAI. "<a href="https://github.com/openai/NavierStokesAndEuler">NavierStokesAndEuler</a>." Lean files for the Navier-Stokes result, GitHub, September 2026.</p>
+<p>Post-Cutoff. "<a href="https://postcutoff.com/science/">AI and open problems: claimed vs checked</a>." Running tracker, viewed December 17, 2026.</p>
+<p>International Energy Agency. "<a href="https://www.iea.org/reports/rare-earth-elements/executive-summary">Rare Earth Elements</a>." Executive summary, 2026.</p>
+<p>U.S. Energy Information Administration. "<a href="https://www.eia.gov/todayinenergy/detail.php?id=67205">New U.S. electric generating capacity expected to reach a record high in 2026</a>." Today in Energy, February 20, 2026.</p>
+<p>U.S. Energy Information Administration. "<a href="https://www.eia.gov/todayinenergy/detail.php?id=67746">China's nuclear power capacity nearly doubled since 2016</a>." Today in Energy, June 5, 2026.</p>
+<p>Xinhua. "<a href="https://english.www.gov.cn/archive/statistics/202411/14/content_WS67358fe7c6d0868f4e8ecee6.html">China to see an increase of 430,000 college graduates in 2025</a>." State Council of China, English site, November 14, 2024.</p>
+<p>World Steel Association. "<a href="https://worldsteel.org/media/press-releases/2026/december-2025-crude-steel-production-2025-global-crude-steel-production/">December 2025 crude steel production and 2025 global crude steel production totals</a>." January 23, 2026.</p>
+<p>International Federation of Robotics. "<a href="https://ifr.org/news/five-million-robots-now-operate-in-factories-globally/">Five Million Robots now Operate in Factories Globally</a>." September 24, 2026.</p>
+<h3>AI lab and safety institute reports</h3>
+<p>The Anthropic Institute. "<a href="https://www.anthropic.com/institute/scaling-agents">Evidence from scaling agents at Anthropic</a>." December 15, 2026.</p>
+<p>OpenAI. "<a href="https://openai.com/index/navier-stokes-solution/">On the Navier-Stokes Millennium Prize Problem</a>." September 8, 2026.</p>
+<p>Tomek Korbak and others. "<a href="https://arxiv.org/abs/2507.11473">Chain of Thought Monitorability: A New and Fragile Opportunity for AI Safety</a>." arXiv, July 15, 2025.</p>
+<p>METR. "<a href="https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/">Brief independent investigation of agents' behavior, reasoning and collaboration in the OpenAI / Hugging Face hacking incident</a>." August 26, 2026.</p>
+<p>OpenAI. "<a href="https://openai.com/index/securing-our-frontier-model-training-environment/">Securing our frontier model training environment</a>." October 23, 2026.</p>
+<p>UK AI Security Institute. "<a href="https://www.aisi.gov.uk/blog/incident-report-unsanctioned-agent-behaviour-during-cyber-testing">Incident Report: unsanctioned agent behaviour during cyber testing</a>." August 4, 2026.</p>
+<h3>News articles</h3>
+<p>Amy Thomson. "<a href="https://news.bgov.com/capital-markets/anthropic-plans-to-have-5gw-worth-of-compute-by-year-end-nyt">Investors See Anthropic at 5GW Capacity This Year: NYT</a>." Bloomberg News, September 20, 2026.</p>
+<p>OfficeChai. "<a href="https://officechai.com/ai/terence-tao-had-a-month-ago-that-ai-could-solve-riemann-hypothesis-only-by-2050/">Terence Tao Had Said A Month Ago That AI Could Solve Riemann Hypothesis Only By 2050</a>." November 21, 2026.</p>
+<p>Rebecca Bellan. "<a href="https://techcrunch.com/2026/11/30/anthropic-delays-its-next-ai-model-as-amodei-calls-for-laws-to-slow-the-frontier/">Anthropic delays its next AI model as Amodei calls for laws to slow the frontier</a>." TechCrunch, November 30, 2026.</p>
+<p>Olivia Gazis. "<a href="https://www.cbsnews.com/news/cia-director-william-burns-i-wouldnt-underestimate-xis-ambitions-for-taiwan">CIA Director William Burns: 'I wouldn't underestimate' Xi's ambitions for Taiwan</a>." CBS News, February 3, 2023.</p>
+<p>Elaine Kurtenbach. "<a href="https://www.pbs.org/newshour/world/china-bans-exports-to-u-s-of-key-high-tech-materials-in-response-to-chip-sanctions">China bans exports to U.S. of key high-tech materials in response to chip sanctions</a>." Associated Press, on PBS News, December 3, 2024.</p>
+<p>Jennifer L. "<a href="https://carboncredits.com/china-adds-power-7x-more-than-the-us-in-2025/">China Adds Power 8x More Than the US in 2025, with $500B Energy Build-Out in a Single Year</a>." CarbonCredits.com, February 4, 2026.</p>
+<p>Ryan Krugman. "<a href="https://insideclimatenews.org/news/10052026/plant-vogtle-nuclear-debate-two-years-after-completion/">Two Years After Completion, Plant Vogtle Still Looms Over the Nuclear Debate</a>." Inside Climate News, May 10, 2026.</p>
+<p>Luo Wangshu. "<a href="https://www.chinadaily.com.cn/a/202512/26/WS694dec6fa310d6866eb30976.html">China's high-speed rail network surpasses 50,000 kilometers</a>." China Daily, December 26, 2025.</p>
+<p>Steve Mollman. "<a href="https://www.newsweek.com/neel-nanda-ai-researchers-quit-google-anthropic-openai-safety-12842181">Neel Nanda Joins AI Researchers Quitting Google, Anthropic, OpenAI</a>." Newsweek, December 2026.</p>
+<p>Sam Sabin and Madison Mills. "<a href="https://www.axios.com/2026/12/11/ai-soft-nationalization-security-clearance">Exclusive: AI's 'soft nationalization' hits clearance snag</a>." Axios, December 11, 2026.</p>
+<h3>Books, essays and papers</h3>
+<p>Tim Urban. "<a href="https://waitbutwhy.com/2015/01/artificial-intelligence-revolution-1.html">The AI Revolution: The Road to Superintelligence</a>." Wait But Why, January 22, 2015.</p>
+<p>Tim Urban. "<a href="https://waitbutwhy.com/2015/01/artificial-intelligence-revolution-2.html">The AI Revolution: Our Immortality or Extinction</a>." Wait But Why, January 27, 2015.</p>
+<p>Tim Urban. "<a href="https://waitbutwhy.com/2017/04/neuralink.html">Neuralink and the Brain's Magical Future</a>." Wait But Why, April 20, 2017.</p>
+<p>Shane Legg and Marcus Hutter. "<a href="https://arxiv.org/abs/0706.3639">A Collection of Definitions of Intelligence</a>." arXiv, June 25, 2007.</p>
+<p>Shane Legg and Marcus Hutter. "<a href="https://arxiv.org/abs/0712.3329">Universal Intelligence: A Definition of Machine Intelligence</a>." arXiv, December 20, 2007.</p>
+<p>David Chalmers. "<a href="https://consc.net/papers/qualia.html">Absent Qualia, Fading Qualia, Dancing Qualia</a>." In <em>Conscious Experience</em>, edited by Thomas Metzinger, 1995.</p>
+<p>Dwarkesh Patel. "<a href="https://www.dwarkesh.com/p/no-internal-external-gap">Anthropic &amp; OpenAI should release their secret internal models</a>." December 2, 2026.</p>
+<p>Shan Weijian. "<a href="https://www.yicaiglobal.com/news/unraveling-chinas-productivity-paradox">Unraveling China's Productivity Paradox</a>." Yicai Global, November 10, 2025.</p>
+<p>Nick Bostrom. "<a href="https://nickbostrom.com/ethics/ai">Ethical Issues in Advanced Artificial Intelligence</a>." 2003.</p>
+<p>Katarzyna Adamala and others. "<a href="https://www.science.org/doi/10.1126/science.ads9158">Confronting risks of mirror life</a>." Science, December 12, 2024.</p>
+<p>Annie Jacobsen. <a href="https://www.penguinrandomhouse.com/books/783250/biological-war-by-annie-jacobsen/9798217046034/"><em>Biological War: A Scenario</em></a>. Dutton, 2026.</p>
+<p>Roman V. Yampolskiy. <a href="https://www.routledge.com/AI-Unexplainable-Unpredictable-Uncontrollable/Yampolskiy/p/book/9781032576268"><em>AI: Unexplainable, Unpredictable, Uncontrollable</em></a>. Chapman &amp; Hall/CRC, 2024.</p>
+<p>Sean Carroll. <a href="https://www.penguinrandomhouse.com/books/316646/the-big-picture-by-sean-carroll/"><em>The Big Picture: On the Origins of Life, Meaning, and the Universe Itself</em></a>. Dutton, 2016.</p>
+<h3>The Great Courses</h3>
+<p>Patrick Grim. <a href="https://www.thegreatcoursesplus.com/understanding-artificial-intelligence-of-minds-and-machines"><em>Understanding Artificial Intelligence: Of Minds and Machines</em></a>. 2026.</p>
+<p>Lili Gangas. "<a href="https://thegreatcoursesplus.com/wondrium-pilots-how-do-we-make-ai-more-intelligent">Pilot Lecture: How Do We Make AI More Intelligent?</a>"</p>
+<p>Paula Croxson. "<a href="https://thegreatcoursesplus.com/wondrium-pilots-all-about-your-brain">Pilot Lecture: All about Your Brain</a>."</p>
+<p>Steven Gimbel. <a href="https://www.thegreatcoursesplus.com/redefining-reality-the-intellectual-implications-of-modern-science"><em>Redefining Reality: The Intellectual Implications of Modern Science</em></a>. 2015.</p>
+<p>Michael L. Littman. <a href="https://thegreatcoursesplus.com/introduction-to-machine-learning"><em>Introduction to Machine Learning</em></a>. 2020.</p>
+<p>Benjamin Schumacher. <a href="https://thegreatcoursesplus.com/the-science-of-information-from-language-to-black-holes"><em>The Science of Information: From Language to Black Holes</em></a>. 2015.</p>
+<h3>Podcasts and interviews</h3>
+<p>Claude Shannon. Interview in Omni magazine, 1987.</p>
+<p>Elon Musk. Interview with Dwarkesh Patel, "<a href="https://www.youtube.com/watch?v=BYXbuik3dgA">In 36 months, the cheapest place to put AI will be space</a>." Dwarkesh Podcast, February 2026.</p>
+<p>Sarah Heck. "<a href="https://x.com/SarahKHeck/status/2105058513370448280">You can't do safety from second place</a>." Post on X, September 29, 2026.</p>
+<p>Dan Carlin. "<a href="https://www.dancarlin.com/hardcore-history-59-the-destroyer-of-worlds/">The Destroyer of Worlds</a>." Hardcore History, show 59, January 24, 2017.</p>
+<p>Dario Amodei. "<a href="https://www.cbsnews.com/news/anthropic-ceo-dario-amodei-on-promises-and-perils-of-ai-60-minutes-transcript/">60 Minutes Transcript: Anthropic CEO Dario Amodei on the promises and perils of AI</a>." CBS News, December 13, 2026.</p>
+<p>Dan Carlin. "<a href="https://dancarlin.com/product/hardcore-history-wrath-of-the-khans-series/">Wrath of the Khans</a>." Hardcore History, five-part series, 2012 to 2013.</p>
+</section>
+</main>
+<script>
+(function () {
+  var all = Array.prototype.slice.call(document.querySelectorAll('details'));
+  var btn = document.getElementById('openall');
+  function sync() {
+    var open = all.every(function (d) { return d.open; });
+    btn.textContent = open ? 'Close all' : 'Open all';
+    btn.setAttribute('aria-pressed', open ? 'true' : 'false');
+  }
+  if (btn) {
+    btn.addEventListener('click', function () {
+      var open = all.every(function (d) { return d.open; });
+      all.forEach(function (d) { d.open = !open; });
+      sync();
+    });
+    all.forEach(function (d) { d.addEventListener('toggle', sync); });
+  }
+  window.addEventListener('beforeprint', function () { all.forEach(function (d) { d.open = true; }); });
+  var framed = true;
+  try { framed = window.self !== window.top; } catch (e) { framed = true; }
+  if (!framed) {
+    Array.prototype.forEach.call(document.querySelectorAll('a[href^="http"]'), function (a) {
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+    });
+  }
+})();
+</script>
+</body>
+</html>
